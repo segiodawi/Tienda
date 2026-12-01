@@ -1209,6 +1209,16 @@
     min-height: 430px;
   }
 }
+@media (min-width: 761px) and (max-width: 1024px) {
+  .desktopNav {
+    gap: clamp(13px, 2vw, 22px);
+  }
+
+  .desktopNav a {
+    font-size: clamp(0.9rem, 1.5vw, 1.18rem);
+  }
+}
+
 @media (max-width: 760px) {
   .header {
     min-height: 60px;
@@ -2687,5 +2697,65 @@
   .logoImage,
   .stickyEffects .logo img.logoImage {
     animation: none;
+  }
+}
+
+@media (min-width: 761px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .desktopNavLeft {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    max-width: 100%;
+    justify-content: flex-end;
+  }
+
+  .logo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: auto;
+  }
+
+  .desktopNavRight {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    width: auto;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1025px) {
+  .header {
+    column-gap: clamp(18px, 3vw, 64px);
+  }
+
+  .desktopNav {
+    gap: clamp(16px, 1.6vw, 32px);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .header {
+    column-gap: clamp(10px, 1.5vw, 18px);
+    padding-inline: clamp(14px, 3vw, 30px);
+  }
+
+  .desktopNav {
+    gap: clamp(10px, 1.3vw, 16px);
+  }
+
+  .desktopNav a {
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  }
+
+  .logo img {
+    width: clamp(150px, 17vw, 174px);
   }
 }

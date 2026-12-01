@@ -27,36 +27,57 @@ const tickerMessages = [
   'MEGACHIDO',
 ]
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  currentPage?: 'store' | 'customizer'
+}
+
+export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
   return (
     <>
       <RodsquareScrollEffects />
       <header className={styles.header} data-site-header>
-      <a className={styles.logo} href="/#inicio" aria-label="MEGACHIDO, volver al inicio">
-        <Image src="/megachido-logo.png" alt="MEGACHIDO" width={300} height={65} className={styles.logoImage} />
-      </a>
-
-      <nav className={styles.desktopNav} aria-label="Navegación principal">
-        <a href="/#tienda" aria-current="page">
-          Tienda
-        </a>
-        <a href="mailto:contacto@megachido.com">Contacto</a>
-      </nav>
-
-      <details className={styles.mobileMenu}>
-        <summary className={styles.menuTrigger} aria-label="Abrir menú">
-          <Menu aria-hidden="true" className={styles.menuIcon} />
-          <span className={styles.srOnly}>Menú</span>
-        </summary>
-        <nav className={styles.mobileNavLinks} aria-label="Navegación principal">
-          <a href="/#tienda" aria-current="page">
+        <nav
+          className={`${styles.desktopNav} ${styles.desktopNavLeft}`}
+          aria-label="Navegación principal, Inicio y Tienda"
+        >
+          <a href="/#inicio">Inicio</a>
+          <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
             Tienda
           </a>
+        </nav>
+
+        <a className={styles.logo} href="/#inicio" aria-label="MEGACHIDO, volver al inicio">
+          <Image src="/megachido-logo.png" alt="MEGACHIDO" width={300} height={65} className={styles.logoImage} />
+        </a>
+
+        <nav
+          className={`${styles.desktopNav} ${styles.desktopNavRight}`}
+          aria-label="Navegación principal, Personalizar, Stickers y Contacto"
+        >
+          <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
+            Personalizar
+          </a>
+          <a href="/#sticker-title">Stickers</a>
           <a href="mailto:contacto@megachido.com">Contacto</a>
         </nav>
-      </details>
 
-
+        <details className={styles.mobileMenu}>
+          <summary className={styles.menuTrigger} aria-label="Abrir menú">
+            <Menu aria-hidden="true" className={styles.menuIcon} />
+            <span className={styles.srOnly}>Menú</span>
+          </summary>
+          <nav className={styles.mobileNavLinks} aria-label="Navegación principal">
+            <a href="/#inicio">Inicio</a>
+            <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
+              Tienda
+            </a>
+            <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
+              Personalizar
+            </a>
+            <a href="/#sticker-title">Stickers</a>
+            <a href="mailto:contacto@megachido.com">Contacto</a>
+          </nav>
+        </details>
       </header>
     </>
   )

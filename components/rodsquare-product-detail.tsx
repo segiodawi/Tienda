@@ -209,7 +209,7 @@ export function RodsquareProductDetail({ product }: RodsquareProductDetailProps)
   const sign = (v: number) => (v > 0 ? '+' : '')
 
   return (
-    <>
+    <div className={styles.storefront}>
       <SiteHeader />
       <main className={p.page}>
         <section className={p.hero} aria-labelledby="product-title">
@@ -435,6 +435,6 @@ export function RodsquareProductDetail({ product }: RodsquareProductDetailProps)
       </main>
       <SiteFooter />
       <RodsquareProductEffects />
-    </>
+    </div>
   )
 }

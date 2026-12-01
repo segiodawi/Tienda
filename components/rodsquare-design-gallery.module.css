@@ -1,0 +1,313 @@
+.gallery {
+  margin-top: clamp(54px, 8vw, 104px);
+  padding: clamp(28px, 5vw, 52px) 0 52px;
+  border-top: 1px solid var(--studio-line, rgba(255, 255, 255, 0.16));
+}
+
+.galleryHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 13px;
+  color: var(--studio-cyan, #00e4e8);
+  font-family: var(--rs-pixel, 'VT323', 'Courier New', monospace);
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.kicker span {
+  color: var(--studio-red, #f00d2e);
+  font-size: 0.7rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--rs-pixel, 'VT323', 'Courier New', monospace);
+  font-size: clamp(2.8rem, 6.2vw, 5.1rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-shadow: 2px 0 rgba(240, 13, 46, 0.45), -2px 0 rgba(0, 228, 232, 0.3);
+}
+
+.title span {
+  color: var(--studio-red, #f00d2e);
+}
+
+.description {
+  max-width: 340px;
+  margin: 0 0 3px;
+  color: #aaa;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b0b0b;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 228, 232, 0.54);
+}
+
+.artLink {
+  display: block;
+  padding: 8px 8px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.artLink:focus-visible,
+.likeButton:focus-visible {
+  outline: 2px solid var(--studio-cyan, #00e4e8);
+  outline-offset: 3px;
+}
+
+.artwork {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(107, 107, 107, 0.22), transparent 65%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    #191919;
+  background-size: auto, 24px 24px, 24px 24px, auto;
+}
+
+.productImage {
+  object-fit: contain;
+  padding: 8%;
+  transition: transform 240ms ease;
+}
+
+.card:hover .productImage {
+  transform: scale(1.045);
+}
+
+.artIndex,
+.artColor {
+  position: absolute;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Courier New', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.07em;
+  pointer-events: none;
+}
+
+.artIndex {
+  top: 9px;
+  left: 10px;
+}
+
+.artColor {
+  right: 10px;
+  bottom: 9px;
+}
+
+.cardTitle {
+  display: block;
+  overflow: hidden;
+  margin-top: 12px;
+  color: #f0f0ed;
+  font-family: var(--rs-pixel, 'VT323', 'Courier New', monospace);
+  font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.viewLink {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: #888;
+  font-family: var(--rs-pixel, 'VT323', 'Courier New', monospace);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.viewLink svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 180ms ease;
+}
+
+.artLink:hover .viewLink {
+  color: var(--studio-cyan, #00e4e8);
+}
+
+.artLink:hover .viewLink svg {
+  transform: translate(2px, -2px);
+}
+
+.likeButton {
+  display: flex;
+  width: calc(100% - 16px);
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 8px 8px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #111;
+  color: #aaa;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.76rem;
+  text-align: left;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.likeButton:hover:not(:disabled),
+.likeButtonActive {
+  border-color: rgba(240, 13, 46, 0.65);
+  background: rgba(240, 13, 46, 0.1);
+  color: #ff566b;
+}
+
+.likeButton:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.likeButton svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.likeLabel {
+  margin-left: auto;
+  color: #777;
+  font-family: var(--rs-pixel, 'VT323', 'Courier New', monospace);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
+.likeButtonActive .likeLabel {
+  color: #ff8292;
+}
+
+.statusMessage,
+.errorMessage,
+.privacyNote {
+  margin: 12px 0 0;
+  color: #888;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.errorMessage {
+  color: #ff8292;
+}
+
+.privacyNote {
+  margin-top: 18px;
+  color: #707070;
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .gallery {
+    margin-top: 50px;
+    padding-top: 28px;
+  }
+
+  .galleryHeader {
+    align-items: start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .kicker {
+    font-size: 0.92rem;
+  }
+
+  .title {
+    font-size: clamp(2.65rem, 12vw, 4.2rem);
+  }
+
+  .description {
+    max-width: 500px;
+    font-size: 0.84rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .artLink {
+    padding: 6px 6px 0;
+  }
+
+  .cardTitle {
+    margin-top: 9px;
+    font-size: 1.1rem;
+  }
+
+  .likeButton {
+    width: calc(100% - 12px);
+    min-height: 37px;
+    gap: 6px;
+    margin: 10px 6px 6px;
+    padding-inline: 7px;
+  }
+
+  .likeLabel {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .productImage,
+  .viewLink svg,
+  .likeButton {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
