@@ -129,6 +129,42 @@
   letter-spacing: 0.06em;
 }
 
+.sideControl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sideSwitch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--studio-line);
+  background: #070707;
+}
+
+.sideSwitch button {
+  min-height: 29px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #929292;
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--rs-pixel, 'VT323', 'Courier New', monospace);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.sideSwitch button[aria-pressed='true'] {
+  border-color: rgba(240, 13, 46, 0.62);
+  background: rgba(240, 13, 46, 0.13);
+  color: var(--studio-white);
+}
+
 .previewStage {
   position: relative;
   display: grid;
@@ -745,7 +781,24 @@
 
   .previewHeader {
     min-height: 43px;
-    padding-inline: 12px;
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .previewHeading {
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+
+  .sideSwitch {
+    gap: 1px;
+    padding: 2px;
+  }
+
+  .sideSwitch button {
+    min-height: 27px;
+    padding-inline: 5px;
+    font-size: 0.72rem;
   }
 
   .previewStage {
@@ -790,6 +843,7 @@
 @media (prefers-reduced-motion: reduce) {
   .resetButton,
   .modeSwitch button,
+  .sideSwitch button,
   .fontButton,
   .swatchDot,
   .shirtSwatch,
@@ -798,4 +852,93 @@
   .quoteButton {
     transition: none;
   }
+}
+
+:global(html[data-theme='vice']) .page {
+  --studio-bg: #12002b;
+  --studio-panel: #1b0734;
+  --studio-white: #fff;
+  --studio-muted: #d8bfdc;
+  --studio-red: #ff2d95;
+  --studio-cyan: #00e5ff;
+  --studio-line: rgb(0 229 255 / 28%);
+  --rs-pixel: 'Bungee', sans-serif;
+  background: transparent;
+  color: #fff;
+}
+
+:global(html[data-theme='vice']) .title {
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(2.7rem, 6.2vw, 5.4rem);
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-shadow: 3px 3px 0 #ff2d95, 6px 6px 0 #00e5ff, 0 0 22px rgb(255 45 149 / 58%);
+}
+
+:global(html[data-theme='vice']) .title span,
+:global(html[data-theme='vice']) .sectionNumber {
+  color: #ffe14d;
+}
+
+:global(html[data-theme='vice']) .previewPanel {
+  border-color: rgb(0 229 255 / 42%);
+  background: rgb(27 7 52 / 92%);
+  box-shadow: 0 0 28px rgb(255 45 149 / 16%);
+}
+
+:global(html[data-theme='vice']) .previewStage {
+  background:
+    radial-gradient(ellipse at 50% 86%, rgb(255 45 149 / 42%), transparent 47%),
+    linear-gradient(rgb(0 229 255 / 15%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 229 255 / 15%) 1px, transparent 1px),
+    linear-gradient(180deg, #12002b, #2b0a4f 64%, #702080);
+  background-size: auto, 32px 32px, 32px 32px, auto;
+}
+
+:global(html[data-theme='vice']) .previewHeader,
+:global(html[data-theme='vice']) .editorSection + .editorSection {
+  border-color: rgb(0 229 255 / 24%);
+}
+
+:global(html[data-theme='vice']) .sectionHeading h2 {
+  font-family: 'Bungee', sans-serif;
+  font-size: 1rem;
+  text-shadow: 0 0 10px rgb(255 45 149 / 48%);
+}
+
+:global(html[data-theme='vice']) .modeSwitch,
+:global(html[data-theme='vice']) .sideSwitch {
+  background: #12002b;
+}
+
+:global(html[data-theme='vice']) .modeSwitch button[aria-pressed='true'],
+:global(html[data-theme='vice']) .sideSwitch button[aria-pressed='true'] {
+  border-color: #00e5ff;
+  background: linear-gradient(90deg, rgb(255 45 149 / 32%), rgb(255 122 26 / 24%));
+  color: #fff;
+}
+
+:global(html[data-theme='vice']) .textInput,
+:global(html[data-theme='vice']) .quantityInput {
+  border-color: rgb(0 229 255 / 30%);
+  background: #12002b;
+}
+
+:global(html[data-theme='vice']) .quoteButton {
+  border: 2px solid #00e5ff;
+  background: linear-gradient(90deg, #ff2d95, #ff7a1a);
+  color: #fff;
+  font-family: 'Bungee', sans-serif;
+  box-shadow: 0 0 14px rgb(255 45 149 / 42%);
+}
+
+:global(html[data-theme='vice']) .quoteButton:hover {
+  background: #2b0a4f;
+  color: #ffe14d !important;
+}
+
+:global(html[data-theme='vice']) .page :focus-visible {
+  outline-color: #ffe14d;
+  box-shadow: 0 0 0 3px rgb(255 225 77 / 20%);
 }

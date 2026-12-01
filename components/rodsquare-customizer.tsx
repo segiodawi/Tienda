@@ -7,6 +7,7 @@ import { RodsquareDesignGallery } from '@/components/rodsquare-design-gallery'
 import storeStyles from '@/components/rodsquare-store.module.css'
 import styles from './rodsquare-customizer.module.css'
 
+type ShirtSide = 'frente' | 'espalda'
 type ShirtColor = 'negra' | 'blanca'
 type DesignMode = 'texto' | 'imagen'
 type PrintPosition = 'pecho' | 'centro'
@@ -15,6 +16,16 @@ type PrintFont = 'pixel' | 'sans' | 'serif'
 type Artwork = {
   name: string
   url: string
+}
+
+type SideDesign = {
+  mode: DesignMode
+  text: string
+  printColor: string
+  printFont: PrintFont
+  printSize: number
+  printPosition: PrintPosition
+  artwork: Artwork | null
 }
 
 const shirtColors: { id: ShirtColor; label: string; hex: string }[] = [
@@ -36,73 +47,117 @@ const fontOptions: { id: PrintFont; label: string; family: string }[] = [
 ]
 
 const sizes = ['M', 'L', 'XL', 'XXL'] as const
-const teeSource = '/images/custom-tee-source.png'
+const teeSources: Record<ShirtSide, string> = {
+  frente: '/images/custom-tee-source.png',
+  espalda: '/images/custom-tee-back-source.png',
+}
+const initialDesigns: Record<ShirtSide, SideDesign> = {
+  frente: {
+    mode: 'texto',
+    text: 'TU DISEÑO',
+    printColor: printColors[1].hex,
+    printFont: 'pixel',
+    printSize: 20,
+    printPosition: 'centro',
+    artwork: null,
+  },
+  espalda: {
+    mode: 'texto',
+    text: '',
+    printColor: printColors[1].hex,
+    printFont: 'pixel',
+    printSize: 20,
+    printPosition: 'centro',
+    artwork: null,
+  },
+}
+const teeTemplateDimensions = { width: 1408, height: 768 }
+const backTemplateDrawSize = 880
 
 export function RodsquareCustomizer() {
   const [shirtColor, setShirtColor] = useState<ShirtColor>('blanca')
   const [size, setSize] = useState<(typeof sizes)[number]>('L')
   const [quantity, setQuantity] = useState(1)
-  const [designMode, setDesignMode] = useState<DesignMode>('texto')
-  const [designText, setDesignText] = useState('TU DISEÑO')
-  const [printColor, setPrintColor] = useState(printColors[1].hex)
-  const [printFont, setPrintFont] = useState<PrintFont>('pixel')
-  const [printSize, setPrintSize] = useState(20)
-  const [printPosition, setPrintPosition] = useState<PrintPosition>('centro')
-  const [artwork, setArtwork] = useState<Artwork | null>(null)
-  const [artworkError, setArtworkError] = useState('')
-  const [shirtImage, setShirtImage] = useState('')
-  const [shirtImageError, setShirtImageError] = useState(false)
+  const [activeSide, setActiveSide] = useState<ShirtSide>('frente')
+  const [designs, setDesigns] = useState<Record<ShirtSide, SideDesign>>(initialDesigns)
+  const [artworkErrors, setArtworkErrors] = useState<Record<ShirtSide, string>>({ frente: '', espalda: '' })
+  const [shirtImages, setShirtImages] = useState<Record<ShirtSide, string>>({ frente: '', espalda: '' })
+  const [shirtImageErrors, setShirtImageErrors] = useState<Record<ShirtSide, boolean>>({ frente: false, espalda: false })
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const artworkUrlRef = useRef<string | null>(null)
+  const artworkUrlRefs = useRef<Record<ShirtSide, string | null>>({ frente: null, espalda: null })
+  const activeDesign = designs[activeSide]
+  const artworkError = artworkErrors[activeSide]
+
+  const updateActiveDesign = (patch: Partial<SideDesign>) => {
+    setDesigns((current) => ({
+      ...current,
+      [activeSide]: { ...current[activeSide], ...patch },
+    }))
+  }
 
   useEffect(() => {
     let isMounted = true
-    const source = new window.Image()
-    source.crossOrigin = 'anonymous'
-    source.onload = () => {
-      if (!isMounted) return
-      const canvas = document.createElement('canvas')
-      canvas.width = source.naturalWidth
-      canvas.height = source.naturalHeight
-      const context = canvas.getContext('2d', { willReadFrequently: true })
-      if (!context) {
-        setShirtImageError(true)
-        return
-      }
+    const sides: { side: ShirtSide; sourceUrl: string }[] = [
+      { side: 'frente', sourceUrl: teeSources.frente },
+      { side: 'espalda', sourceUrl: teeSources.espalda },
+    ]
 
-      context.drawImage(source, 0, 0)
-      const imageData = context.getImageData(0, 0, canvas.width, canvas.height)
-      const pixels = imageData.data
-
-      for (let index = 0; index < pixels.length; index += 4) {
-        const red = pixels[index]
-        const green = pixels[index + 1]
-        const blue = pixels[index + 2]
-        const colorKeyDifference = Math.max(0, green - Math.max(red, blue))
-        if (colorKeyDifference === 0) continue
-
-        const alpha = Math.max(0, 255 - colorKeyDifference)
-        if (alpha === 0) {
-          pixels[index] = 0
-          pixels[index + 1] = 0
-          pixels[index + 2] = 0
-          pixels[index + 3] = 0
-          continue
+    for (const { side, sourceUrl } of sides) {
+      const source = new window.Image()
+      source.crossOrigin = 'anonymous'
+      source.onload = () => {
+        if (!isMounted) return
+        const canvas = document.createElement('canvas')
+        const isBack = side === 'espalda'
+        canvas.width = isBack ? teeTemplateDimensions.width : source.naturalWidth
+        canvas.height = isBack ? teeTemplateDimensions.height : source.naturalHeight
+        const context = canvas.getContext('2d', { willReadFrequently: true })
+        if (!context) {
+          setShirtImageErrors((current) => ({ ...current, [side]: true }))
+          return
         }
 
-        pixels[index] = Math.min(255, Math.round((red * 255) / alpha))
-        pixels[index + 1] = Math.min(255, Math.max(0, Math.round((green * 255 - 255 * (255 - alpha)) / alpha)))
-        pixels[index + 2] = Math.min(255, Math.round((blue * 255) / alpha))
-        pixels[index + 3] = alpha
-      }
+        if (isBack) {
+          const offsetX = (canvas.width - backTemplateDrawSize) / 2
+          const offsetY = (canvas.height - backTemplateDrawSize) / 2
+          context.drawImage(source, offsetX, offsetY, backTemplateDrawSize, backTemplateDrawSize)
+        } else {
+          context.drawImage(source, 0, 0)
+        }
 
-      context.putImageData(imageData, 0, 0)
-      setShirtImage(canvas.toDataURL('image/png'))
+        const imageData = context.getImageData(0, 0, canvas.width, canvas.height)
+        const pixels = imageData.data
+
+        for (let index = 0; index < pixels.length; index += 4) {
+          const red = pixels[index]
+          const green = pixels[index + 1]
+          const blue = pixels[index + 2]
+          const colorKeyDifference = Math.max(0, green - Math.max(red, blue))
+          if (colorKeyDifference === 0) continue
+
+          const alpha = Math.max(0, 255 - colorKeyDifference)
+          if (alpha === 0) {
+            pixels[index] = 0
+            pixels[index + 1] = 0
+            pixels[index + 2] = 0
+            pixels[index + 3] = 0
+            continue
+          }
+
+          pixels[index] = Math.min(255, Math.round((red * 255) / alpha))
+          pixels[index + 1] = Math.min(255, Math.max(0, Math.round((green * 255 - 255 * (255 - alpha)) / alpha)))
+          pixels[index + 2] = Math.min(255, Math.round((blue * 255) / alpha))
+          pixels[index + 3] = alpha
+        }
+
+        context.putImageData(imageData, 0, 0)
+        setShirtImages((current) => ({ ...current, [side]: canvas.toDataURL('image/png') }))
+      }
+      source.onerror = () => {
+        if (isMounted) setShirtImageErrors((current) => ({ ...current, [side]: true }))
+      }
+      source.src = sourceUrl
     }
-    source.onerror = () => {
-      if (isMounted) setShirtImageError(true)
-    }
-    source.src = teeSource
 
     return () => {
       isMounted = false
@@ -111,61 +166,77 @@ export function RodsquareCustomizer() {
 
   useEffect(
     () => () => {
-      if (artworkUrlRef.current) URL.revokeObjectURL(artworkUrlRef.current)
+      Object.values(artworkUrlRefs.current).forEach((url) => {
+        if (url) URL.revokeObjectURL(url)
+      })
     },
     [],
   )
 
   const handleArtworkChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0]
-    setArtworkError('')
+    setArtworkErrors((current) => ({ ...current, [activeSide]: '' }))
     if (!file) return
 
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-      setArtworkError('Elige un archivo PNG, JPG o WEBP.')
+      setArtworkErrors((current) => ({ ...current, [activeSide]: 'Elige un archivo PNG, JPG o WEBP.' }))
       event.currentTarget.value = ''
       return
     }
 
     if (file.size > 8 * 1024 * 1024) {
-      setArtworkError('El archivo debe pesar menos de 8 MB.')
+      setArtworkErrors((current) => ({ ...current, [activeSide]: 'El archivo debe pesar menos de 8 MB.' }))
       event.currentTarget.value = ''
       return
     }
 
-    if (artworkUrlRef.current) URL.revokeObjectURL(artworkUrlRef.current)
+    const previousUrl = artworkUrlRefs.current[activeSide]
+    if (previousUrl) URL.revokeObjectURL(previousUrl)
     const url = URL.createObjectURL(file)
-    artworkUrlRef.current = url
-    setArtwork({ name: file.name, url })
+    artworkUrlRefs.current[activeSide] = url
+    updateActiveDesign({ artwork: { name: file.name, url } })
+    event.currentTarget.value = ''
   }
 
   const resetDesign = () => {
-    if (artworkUrlRef.current) URL.revokeObjectURL(artworkUrlRef.current)
-    artworkUrlRef.current = null
+    for (const side of ['frente', 'espalda'] as const) {
+      const url = artworkUrlRefs.current[side]
+      if (url) URL.revokeObjectURL(url)
+      artworkUrlRefs.current[side] = null
+    }
     if (fileInputRef.current) fileInputRef.current.value = ''
     setShirtColor('blanca')
     setSize('L')
     setQuantity(1)
-    setDesignMode('texto')
-    setDesignText('TU DISEÑO')
-    setPrintColor(printColors[1].hex)
-    setPrintFont('pixel')
-    setPrintSize(20)
-    setPrintPosition('centro')
-    setArtwork(null)
-    setArtworkError('')
+    setActiveSide('frente')
+    setDesigns(initialDesigns)
+    setArtworkErrors({ frente: '', espalda: '' })
   }
 
   const selectedShirt = shirtColors.find((color) => color.id === shirtColor) ?? shirtColors[1]
-  const selectedFont = fontOptions.find((font) => font.id === printFont) ?? fontOptions[0]
+  const selectedFont = fontOptions.find((font) => font.id === activeDesign.printFont) ?? fontOptions[0]
+  const sideDesignSummary = (side: ShirtSide, design: SideDesign) => {
+    const sideLabel = side === 'frente' ? 'Frente' : 'Espalda'
+    if (design.mode === 'texto') {
+      const text = design.text.trim()
+      if (!text) return `${sideLabel}: sin estampado`
+      const colorLabel = printColors.find((color) => color.hex === design.printColor)?.label.toLowerCase() ?? 'personalizado'
+      const fontLabel = fontOptions.find((font) => font.id === design.printFont)?.label ?? 'Pixel'
+      return `${sideLabel}: texto “${text}” en color ${colorLabel}, fuente ${fontLabel}, tamaño ${design.printSize} px`
+    }
+    return design.artwork ? `${sideLabel}: archivo ${design.artwork.name}` : `${sideLabel}: archivo pendiente de subir`
+  }
+  const hasArtwork = (['frente', 'espalda'] as const).some(
+    (side) => designs[side].mode === 'imagen' && designs[side].artwork,
+  )
   const mailBody = [
     'Hola MEGACHIDO, quiero cotizar una polera personalizada:',
     `- Color de polera: ${selectedShirt.label}`,
     `- Talla: ${size}`,
     `- Cantidad: ${quantity}`,
-    `- Estampado: ${designMode === 'texto' ? `texto “${designText || 'sin texto'}”` : `archivo ${artwork?.name ?? '(lo adjuntaré al correo)'}`}`,
-    `- Ubicación: ${printPosition === 'pecho' ? 'pecho' : 'centro'}`,
-    designMode === 'imagen' && artwork ? '- Voy a adjuntar mi archivo al correo.' : '',
+    `- ${sideDesignSummary('frente', designs.frente)}`,
+    `- ${sideDesignSummary('espalda', designs.espalda)}`,
+    hasArtwork ? '- Voy a adjuntar los archivos de arte al correo.' : '',
   ]
     .filter(Boolean)
     .join('\n')
@@ -196,44 +267,56 @@ export function RodsquareCustomizer() {
                 <span className={styles.previewDot} aria-hidden="true" />
                 <span>VISTA PREVIA</span>
               </div>
-              <span className={styles.previewView}>FRENTE / 01</span>
+              <span className={styles.previewView}>
+                {activeSide === 'frente' ? 'FRENTE / 01' : 'ESPALDA / 02'}
+              </span>
             </div>
 
             <div
               className={styles.previewStage}
               role="img"
-              aria-label={`Polera ${selectedShirt.label.toLowerCase()}, talla ${size}, con ${designMode === 'texto' ? `el texto ${designText || 'vacío'}` : artwork ? `el diseño ${artwork.name}` : 'un estampado pendiente'}`}
+              aria-label={`Polera ${selectedShirt.label.toLowerCase()}, vista de ${activeSide}, talla ${size}, ${
+                activeDesign.mode === 'texto'
+                  ? activeDesign.text.trim()
+                    ? `con el texto ${activeDesign.text}`
+                    : 'sin estampado'
+                  : activeDesign.artwork
+                    ? `con el diseño ${activeDesign.artwork.name}`
+                    : 'con una imagen pendiente de subir'
+              }`}
             >
-              {shirtImageError ? (
+              {shirtImageErrors[activeSide] ? (
                 <div className={styles.previewLoading} role="status">Vista previa no disponible</div>
-              ) : shirtImage ? (
-                <div className={styles.teeCanvas} aria-hidden="true">
+              ) : shirtImages[activeSide] ? (
+                <div className={styles.teeCanvas} data-side={activeSide} aria-hidden="true">
                   <div
                     className={styles.teeColorLayer}
                     style={{
                       backgroundColor: selectedShirt.hex,
-                      maskImage: `url("${shirtImage}")`,
-                      WebkitMaskImage: `url("${shirtImage}")`,
+                      maskImage: `url("${shirtImages[activeSide]}")`,
+                      WebkitMaskImage: `url("${shirtImages[activeSide]}")`,
                     } as CSSProperties}
                   />
-                  <img className={styles.teeTexture} src={shirtImage} alt="" />
-                  <img className={styles.teeHighlights} src={shirtImage} alt="" />
+                  <img className={styles.teeTexture} src={shirtImages[activeSide]} alt="" />
+                  <img className={styles.teeHighlights} src={shirtImages[activeSide]} alt="" />
                   <div
                     className={styles.printArea}
-                    style={{ top: printPosition === 'pecho' ? '39%' : '49%' }}
+                    style={{ top: activeDesign.printPosition === 'pecho' ? '39%' : '49%' }}
                   >
-                    {designMode === 'texto' ? (
+                    {activeDesign.mode === 'texto' && activeDesign.text.trim() ? (
                       <span
                         className={styles.printText}
-                        style={{ color: printColor, fontFamily: selectedFont.family, fontSize: `${printSize}px` }}
+                        style={{
+                          color: activeDesign.printColor,
+                          fontFamily: selectedFont.family,
+                          fontSize: `${activeDesign.printSize}px`,
+                        }}
                       >
-                        {designText || 'TU DISEÑO'}
+                        {activeDesign.text}
                       </span>
-                    ) : artwork ? (
-                      <img className={styles.artworkPreview} src={artwork.url} alt="" />
-                    ) : (
-                      <span className={styles.emptyPrint}>TU ARTE<br />AQUÍ</span>
-                    )}
+                    ) : activeDesign.mode === 'imagen' && activeDesign.artwork ? (
+                      <img className={styles.artworkPreview} src={activeDesign.artwork.url} alt="" />
+                    ) : null}
                   </div>
                 </div>
               ) : (
@@ -260,40 +343,56 @@ export function RodsquareCustomizer() {
                 </button>
               </div>
 
+              <div className={styles.sideControl}>
+                <span className={styles.fieldLabel}>Lado a personalizar</span>
+                <div className={styles.sideSwitch} role="group" aria-label="Lado de la polera">
+                  <button type="button" aria-pressed={activeSide === 'frente'} onClick={() => setActiveSide('frente')}>
+                    Frente
+                  </button>
+                  <button type="button" aria-pressed={activeSide === 'espalda'} onClick={() => setActiveSide('espalda')}>
+                    Espalda
+                  </button>
+                </div>
+              </div>
+
               <div className={styles.modeSwitch} role="group" aria-label="Tipo de estampado">
-                <button type="button" aria-pressed={designMode === 'texto'} onClick={() => setDesignMode('texto')}>
+                <button type="button" aria-pressed={activeDesign.mode === 'texto'} onClick={() => updateActiveDesign({ mode: 'texto' })}>
                   Texto
                 </button>
-                <button type="button" aria-pressed={designMode === 'imagen'} onClick={() => setDesignMode('imagen')}>
+                <button type="button" aria-pressed={activeDesign.mode === 'imagen'} onClick={() => updateActiveDesign({ mode: 'imagen' })}>
                   Subir arte
                 </button>
               </div>
 
-              {designMode === 'texto' ? (
+              {activeDesign.mode === 'texto' ? (
                 <div className={styles.formField}>
-                  <label className={styles.fieldLabel} htmlFor="design-text">¿Qué quieres imprimir?</label>
+                  <label className={styles.fieldLabel} htmlFor="design-text">
+                    {activeSide === 'frente' ? '¿Qué quieres imprimir?' : '¿Qué quieres imprimir en la espalda?'}
+                  </label>
                   <input
                     id="design-text"
                     className={styles.textInput}
                     type="text"
                     maxLength={24}
-                    value={designText}
-                    onChange={(event) => setDesignText(event.target.value)}
+                    value={activeDesign.text}
+                    onChange={(event) => updateActiveDesign({ text: event.target.value })}
                     placeholder="Escribe tu frase"
                     autoComplete="off"
                   />
                   <div className={styles.fieldMeta}>
                     <span>Máximo 24 caracteres</span>
-                    <span>{designText.length}/24</span>
+                    <span>{activeDesign.text.length}/24</span>
                   </div>
                 </div>
               ) : (
                 <div className={styles.formField}>
-                  <label className={styles.fieldLabel} htmlFor="artwork-file">Tu archivo de impresión</label>
+                  <label className={styles.fieldLabel} htmlFor="artwork-file">
+                    {activeSide === 'frente' ? 'Tu archivo de impresión' : 'Archivo de impresión para la espalda'}
+                  </label>
                   <div className={styles.uploadBox}>
                     <div className={styles.uploadCopy}>
                       <Upload aria-hidden="true" />
-                      <span>{artwork ? artwork.name : 'PNG, JPG o WEBP · máx. 8 MB'}</span>
+                      <span>{activeDesign.artwork ? activeDesign.artwork.name : 'PNG, JPG o WEBP · máx. 8 MB'}</span>
                     </div>
                     <input
                       ref={fileInputRef}
@@ -313,7 +412,7 @@ export function RodsquareCustomizer() {
                 </div>
               )}
 
-              {designMode === 'texto' && (
+              {activeDesign.mode === 'texto' && (
                 <div className={styles.optionRow}>
                   <fieldset className={styles.choiceFieldset}>
                     <legend className={styles.fieldLabel}>Tipografía</legend>
@@ -323,8 +422,8 @@ export function RodsquareCustomizer() {
                           key={font.id}
                           className={styles.fontButton}
                           type="button"
-                          aria-pressed={printFont === font.id}
-                          onClick={() => setPrintFont(font.id)}
+                          aria-pressed={activeDesign.printFont === font.id}
+                          onClick={() => updateActiveDesign({ printFont: font.id })}
                         >
                           {font.label}
                         </button>
@@ -332,15 +431,15 @@ export function RodsquareCustomizer() {
                     </div>
                   </fieldset>
                   <label className={styles.rangeField} htmlFor="print-size">
-                    <span className={styles.fieldLabel}>Tamaño <b>{printSize}px</b></span>
+                    <span className={styles.fieldLabel}>Tamaño <b>{activeDesign.printSize}px</b></span>
                     <input
                       id="print-size"
                       type="range"
                       min="14"
                       max="28"
                       step="2"
-                      value={printSize}
-                      onChange={(event) => setPrintSize(Number(event.target.value))}
+                      value={activeDesign.printSize}
+                      onChange={(event) => updateActiveDesign({ printSize: Number(event.target.value) })}
                     />
                   </label>
                 </div>
@@ -356,8 +455,8 @@ export function RodsquareCustomizer() {
                         type="radio"
                         name="print-color"
                         value={color.hex}
-                        checked={printColor === color.hex}
-                        onChange={() => setPrintColor(color.hex)}
+                        checked={activeDesign.printColor === color.hex}
+                        onChange={() => updateActiveDesign({ printColor: color.hex })}
                       />
                       <span className={styles.swatchDot} style={{ backgroundColor: color.hex }} aria-hidden="true" />
                       <span>{color.label}</span>

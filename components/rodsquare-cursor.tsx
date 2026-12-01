@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { useEffect, useRef, useState } from 'react'
 import styles from './rodsquare-store.module.css'
 
 const TRAIL_COUNT = 16
@@ -9,11 +10,18 @@ const TRAIL_INTERVAL_MS = 28
 const TRAIL_DURATION_MS = 460
 
 export function RodsquareCursor() {
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null)
   const cursorRef = useRef<HTMLDivElement>(null)
   const trailRefs = useRef<Array<HTMLSpanElement | null>>([])
   const tearRefs = useRef<Array<HTMLSpanElement | null>>([])
 
   useEffect(() => {
+    setPortalRoot(document.body)
+  }, [])
+
+  useEffect(() => {
+    if (!portalRoot) return
+
     const cursor = cursorRef.current
     if (!cursor) return
 
@@ -192,9 +200,11 @@ export function RodsquareCursor() {
       delete root.dataset.rsCursor
       delete root.dataset.rsJolt
     }
-  }, [])
+  }, [portalRoot])
 
-  return (
+  if (!portalRoot) return null
+
+  return createPortal(
     <>
       {Array.from({ length: TRAIL_COUNT }, (_, index) => (
         <span
@@ -220,6 +230,7 @@ export function RodsquareCursor() {
         <span className={styles.cursorRing} />
         <span className={styles.cursorDot} />
       </div>
-    </>
+    </>,
+    portalRoot,
   )
 }

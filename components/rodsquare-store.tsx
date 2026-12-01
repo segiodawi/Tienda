@@ -4,6 +4,7 @@ import { giftStickerImages, products } from '@/lib/products'
 import { RodsquareCursor } from './rodsquare-cursor'
 import { RodsquareNoiseCanvas } from './rodsquare-noise-canvas'
 import { RodsquareScrollEffects } from './rodsquare-scroll-effects'
+import { RodsquareViceScreenEffects } from './rodsquare-vice-screen-effects'
 import { RodsquareProductCard } from './rodsquare-product-card'
 import { RodsquareScrambleText } from './rodsquare-scramble-text'
 import { RodsquareStickerGrid } from './rodsquare-sticker-grid'
@@ -38,9 +39,8 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
       <header className={styles.header} data-site-header>
         <nav
           className={`${styles.desktopNav} ${styles.desktopNavLeft}`}
-          aria-label="Navegación principal, Inicio y Tienda"
+          aria-label="Navegación principal, Tienda"
         >
-          <a href="/#inicio">Inicio</a>
           <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
             Tienda
           </a>
@@ -67,7 +67,6 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
             <span className={styles.srOnly}>Menú</span>
           </summary>
           <nav className={styles.mobileNavLinks} aria-label="Navegación principal">
-            <a href="/#inicio">Inicio</a>
             <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
               Tienda
             </a>
@@ -158,6 +157,7 @@ export function RodsquareProductEffects() {
         <span className={styles.crtTracking} />
       </div>
       <RodsquareCursor />
+      <RodsquareViceScreenEffects />
     </>
   )
 }
@@ -266,12 +266,7 @@ export function RodsquareStore() {
       </main>
 
       <SiteFooter />
-      <div className={styles.crtOverlay} aria-hidden="true">
-        <RodsquareNoiseCanvas className={styles.crtNoise} />
-        <span className={styles.crtAberration} />
-        <span className={styles.crtTracking} />
-      </div>
-      <RodsquareCursor />
+      <RodsquareProductEffects />
     </div>
   )
 }

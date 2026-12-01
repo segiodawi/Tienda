@@ -1,0 +1,188 @@
+.themeToggle {
+  position: fixed;
+  z-index: 99999;
+  left: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 8px 14px;
+  border: 1px solid #fff;
+  background: #050505;
+  color: #fff;
+  cursor: pointer;
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 20px;
+  letter-spacing: 1px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.themeToggle:hover {
+  box-shadow: 0 0 12px rgb(255 255 255 / 60%);
+  transform: translateY(-2px);
+}
+
+.themeToggle:focus-visible {
+  outline: 3px solid #00e5ff;
+  outline-offset: 4px;
+}
+
+.compactLabel {
+  display: none;
+}
+
+:global(html[data-theme='vice']) .themeToggle {
+  border: 2px solid #00e5ff;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff2d95, #ff7a1a);
+  color: #fff;
+  box-shadow: 0 0 14px #ff2d95, 0 0 28px rgb(0 229 255 / 50%);
+  font-family: 'Bungee', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+:global(html[data-theme='vice']) .themeToggle:hover {
+  box-shadow: 0 0 18px #ff2d95, 0 0 32px rgb(0 229 255 / 65%);
+}
+
+:global(html[data-theme='vice']) body {
+  background-color: #12002b;
+  background-image:
+    linear-gradient(180deg, rgb(18 0 43 / 0%) 0%, rgb(18 0 43 / 0%) 55%, rgb(255 45 149 / 18%) 100%),
+    linear-gradient(180deg, #12002b 0%, #2b0a4f 35%, #7b1fa2 62%, #ff2d95 85%, #ff7a1a 100%);
+  background-attachment: fixed;
+  color: #fff;
+}
+
+:global(html[data-theme='vice']) body::after {
+  position: fixed;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 36vh;
+  background:
+    linear-gradient(rgb(0 229 255 / 48%) 1px, transparent 1px) 0 0 / 100% 38px,
+    linear-gradient(90deg, rgb(0 229 255 / 48%) 1px, transparent 1px) 0 0 / 64px 100%;
+  content: '';
+  opacity: 0.32;
+  pointer-events: none;
+  transform: perspective(380px) rotateX(58deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000);
+  mask-image: linear-gradient(transparent, #000);
+}
+
+:global(html.rs-theme-fade body),
+:global(html.rs-theme-fade body *) {
+  transition:
+    background-color 350ms ease,
+    background-image 350ms ease,
+    color 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease,
+    text-shadow 350ms ease !important;
+}
+
+@media (max-width: 560px) {
+  .themeToggle {
+    top: max(8px, env(safe-area-inset-top));
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    display: grid;
+    min-width: 58px;
+    min-height: 38px;
+    place-items: center;
+    padding: 6px 8px;
+    font-size: 16px;
+  }
+
+  .fullLabel {
+    display: none;
+  }
+
+  .compactLabel {
+    display: inline;
+  }
+
+  :global(html[data-theme='vice']) .themeToggle {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .themeToggle {
+    transition: none;
+  }
+
+  :global(html.rs-theme-fade body),
+  :global(html.rs-theme-fade body *) {
+    transition: none !important;
+  }
+
+  :global(html[data-theme='vice'] body::before),
+  :global(html[data-theme='vice'] body::after) {
+    animation: none !important;
+  }
+}
+
+:global(html[data-theme='vice']) body::before {
+  position: fixed;
+  z-index: 0;
+  bottom: 22vh;
+  left: 50%;
+  width: min(46vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe14d 0%, #ff7a1a 45%, #ff2d95 100%);
+  content: '';
+  filter: blur(0.4px);
+  opacity: 0.5;
+  pointer-events: none;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0 45%,
+    transparent 45% 48%,
+    #000 48% 60%,
+    transparent 60% 64%,
+    #000 64% 74%,
+    transparent 74% 80%,
+    #000 80% 86%,
+    transparent 86% 93%,
+    #000 93%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0 45%,
+    transparent 45% 48%,
+    #000 48% 60%,
+    transparent 60% 64%,
+    #000 64% 74%,
+    transparent 74% 80%,
+    #000 80% 86%,
+    transparent 86% 93%,
+    #000 93%
+  );
+}
+
+:global(html[data-theme='vice']) body::after {
+  animation: rsViceGrid 1.6s linear infinite;
+}
+
+:global(html.rs-lite[data-theme='vice']) body::before {
+  display: none;
+}
+
+@keyframes rsViceGrid {
+  to {
+    background-position: 0 38px, 64px 0;
+  }
+}
+
+:global(html[data-theme='vice']) body::before {
+  bottom: -14vh;
+  width: min(52vw, 620px);
+  opacity: 0.28;
+}

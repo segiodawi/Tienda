@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { RodsquareThemeToggle } from '@/components/rodsquare-theme-toggle'
 
 export const metadata: Metadata = {
   title: 'MEGACHIDO | Tienda',
@@ -24,8 +25,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&display=swap" rel="stylesheet" />
+      </head>
       <body className="antialiased">
         {children}
+        <RodsquareThemeToggle />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

@@ -243,3 +243,132 @@
   .shake { animation: none; outline: 2px solid #fff; }
   .title, .price, .face, .cta, .measure, .winGift, .stickers > span, .dispNum { animation: none !important; }
 }
+
+:global(html[data-theme='vice']) .page {
+  --vt: 'Bungee', sans-serif;
+  background: transparent;
+  color: #fff;
+}
+
+:global(html[data-theme='vice']) .hero {
+  background: linear-gradient(180deg, #12002b 0%, #2b0a4f 40%, #7b1fa2 100%);
+}
+
+:global(html[data-theme='vice']) .video {
+  opacity: 0.16;
+  filter: saturate(0.75) contrast(1.15) brightness(0.7);
+}
+
+:global(html[data-theme='vice']) .overlay {
+  background: linear-gradient(90deg, rgb(18 0 43 / 90%), rgb(43 10 79 / 60%));
+}
+
+:global(html[data-theme='vice']) .title {
+  font-family: 'Bungee', sans-serif;
+  font-style: italic;
+  animation: none;
+  text-shadow: 3px 3px 0 #ff2d95, 6px 6px 0 #00e5ff, 0 0 22px rgb(255 45 149 / 58%);
+}
+
+:global(html[data-theme='vice']) .price {
+  color: #ffe14d;
+  animation: none;
+  text-shadow: 0 0 12px rgb(255 122 26 / 60%);
+}
+
+:global(html[data-theme='vice']) .tag {
+  border: 1px solid #00e5ff;
+  background: linear-gradient(90deg, #ff2d95, #ff7a1a);
+  color: #fff;
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.7rem;
+  text-shadow: 0 0 8px rgb(255 45 149 / 65%);
+}
+
+:global(html[data-theme='vice']) .desc {
+  color: #eadcf1;
+}
+
+:global(html[data-theme='vice']) .sizeBtns button,
+:global(html[data-theme='vice']) .tabs button {
+  border-color: rgb(0 229 255 / 54%);
+  background: #1b0734;
+  color: #fff;
+}
+
+:global(html[data-theme='vice']) .sizeBtns button[aria-pressed='true'],
+:global(html[data-theme='vice']) .tabs button[aria-selected='true'] {
+  border-color: #00e5ff;
+  background: linear-gradient(90deg, #ff2d95, #ff7a1a);
+  color: #fff;
+  box-shadow: 0 0 16px rgb(255 45 149 / 48%);
+}
+
+:global(html[data-theme='vice']) .guideBtn,
+:global(html[data-theme='vice']) .box {
+  border-color: #00e5ff;
+  background: rgb(27 7 52 / 92%);
+  color: #fff;
+  box-shadow: 0 0 22px rgb(0 229 255 / 14%);
+}
+
+:global(html[data-theme='vice']) .guideBtn:hover,
+:global(html[data-theme='vice']) .guideBtn[aria-expanded='true'] {
+  background: linear-gradient(90deg, #ff2d95, #ff7a1a);
+  color: #fff;
+}
+
+:global(html[data-theme='vice']) .rowHead span {
+  border-color: #00e5ff;
+  background: #00e5ff;
+  color: #12002b;
+}
+
+:global(html[data-theme='vice']) .rowOn span,
+:global(html[data-theme='vice']) .rowOn:hover span {
+  border-color: #ff2d95;
+  background: #ff2d95 !important;
+  color: #fff;
+}
+
+:global(html[data-theme='vice']) .cta {
+  border: 2px solid #00e5ff;
+  background: linear-gradient(90deg, #ff2d95, #ff7a1a);
+  color: #fff;
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.9rem;
+}
+
+:global(html[data-theme='vice']) .cta:hover:not(:disabled) {
+  animation: none;
+  background: #2b0a4f;
+  color: #ffe14d;
+}
+
+:global(html[data-theme='vice']) .win {
+  border-color: #00e5ff;
+  background: #1b0734;
+  color: #fff;
+  box-shadow: 0 0 20px rgb(255 45 149 / 26%);
+}
+
+:global(html[data-theme='vice']) .winTitle {
+  background: linear-gradient(90deg, #ff2d95, #2b0a4f);
+}
+
+:global(html[data-theme='vice']) .winBody {
+  color: #fff;
+}
+
+:global(html[data-theme='vice']) .winBody b {
+  color: #ffe14d;
+}
+
+:global(html[data-theme='vice']) .dispBox {
+  border-color: #00e5ff;
+  background: #12002b;
+}
+
+:global(html[data-theme='vice']) .clickStatic {
+  display: none;
+}
