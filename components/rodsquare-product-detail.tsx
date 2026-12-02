@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { formatBob, products, type StoreProduct } from '@/lib/products'
+import { useCart } from '@/lib/use-cart'
 import { RodsquareProductCard } from './rodsquare-product-card'
 import { RodsquareProductEffects, SiteFooter, SiteHeader, StickerGiftSection } from './rodsquare-store'
 import styles from './rodsquare-store.module.css'
@@ -116,6 +117,9 @@ function StockWindow({ stock, size }: { stock?: Record<string, number>; size: st
 export function RodsquareProductDetail({ product }: RodsquareProductDetailProps) {
   const [size, setSize] = useState('')
   const [quantity, setQuantity] = useState(1)
+  const [cartMessage, setCartMessage] = useState('')
+  const [adding, setAdding] = useState(false)
+  const { cart, error: cartError, update } = useCart()
   const [showGuide, setShowGuide] = useState(false)
   const [face, setFace] = useState(0)
   const [shaking, setShaking] = useState(false)
@@ -360,13 +364,28 @@ export function RodsquareProductDetail({ product }: RodsquareProductDetailProps)
                   className={p.qty}
                   type="number"
                   min={1}
+                  max={20}
+                  step={1}
                   value={quantity}
                   inputMode="numeric"
                   aria-label="Cantidad de productos"
-                  onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
+                  onChange={(e) => setQuantity(Math.min(20, Math.max(1, Math.floor(Number(e.target.value) || 1))))}
                 />
-                <button className={p.cta} type="button" disabled={!size}>Añadir al carrito</button>
+                <button className={p.cta} type="button" disabled={!sizeOptions.includes(size) || !cart || adding} onClick={async () => {
+                  setAdding(true)
+                  setCartMessage('')
+                  try {
+                    await update('add', product.slug, size, quantity)
+                    setCartMessage('Añadido al carrito. Puedes seguir comprando o revisar tu carrito.')
+                  } catch (error) {
+                    setCartMessage(error instanceof Error ? error.message : 'No pudimos añadir el producto.')
+                  } finally {
+                    setAdding(false)
+                  }
+                }}>{adding ? 'Añadiendo…' : 'Añadir al carrito'}</button>
               </div>
+              <p role="status">{cartMessage || (cartError ? 'No pudimos cargar el carrito. Recarga la página.' : '')}</p>
+              {cartMessage.startsWith('Añadido') && <a href="/carrito">Ver carrito →</a>}
               <span className={p.srOnly} aria-live="polite">
                 {size ? `Talle seleccionado: ${size}, ${quantity} unidad${quantity === 1 ? '' : 'es'}` : 'Elegí un talle para continuar'}
               </span>

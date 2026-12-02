@@ -2799,6 +2799,38 @@
   text-shadow: 0 0 9px rgb(0 229 255 / 75%);
 }
 
+:global(html[data-theme='vice']) .desktopNav a,
+:global(html[data-theme='vice']) .mobileNavLinks a {
+  color: #ff2d95;
+  text-shadow: 0 0 6px #ff2d95, 0 0 18px rgb(255 45 149 / 80%);
+  filter: none;
+}
+
+:global(html[data-theme='vice']) .desktopNav a[href='/#tienda'][aria-current='page']:not(:hover),
+:global(html[data-theme='vice']) .mobileNavLinks a[href='/#tienda'][aria-current='page']:not(:hover) {
+  color: #ff2d95;
+  text-shadow: 0 0 6px #ff2d95, 0 0 18px rgb(255 45 149 / 80%);
+}
+
+:global(html[data-theme='vice']) .desktopNav a[href='/personalizar/'],
+:global(html[data-theme='vice']) .mobileNavLinks a[href='/personalizar/'] {
+  color: #00e5ff;
+  text-shadow: 0 0 6px #00e5ff, 0 0 20px #00e5ff;
+}
+
+:global(html[data-theme='vice']) .desktopNav a[href='/#sticker-title'],
+:global(html[data-theme='vice']) .mobileNavLinks a[href='/#sticker-title'] {
+  color: #ffe14d;
+  text-shadow: 0 0 6px #ff7a1a, 0 0 20px #ff7a1a;
+}
+
+:global(html[data-theme='vice']) .logo img.logoImage {
+  width: clamp(150px, 16vw, 260px);
+  max-width: 100%;
+  animation: none;
+  filter: drop-shadow(0 0 3px #ff2d95) drop-shadow(0 0 12px #ff2d95) drop-shadow(0 0 26px #00e5ff) brightness(1.25);
+}
+
 :global(html[data-theme='vice']) .hero {
   background: linear-gradient(180deg, #12002b 0%, #2b0a4f 36%, #7b1fa2 70%, #ff2d95 100%);
 }
@@ -2851,11 +2883,35 @@
 }
 
 :global(html[data-theme='vice']) .catalog {
+  padding-inline: 3vw;
   background: transparent;
 }
 
+:global(html[data-theme='vice']) .productGrid {
+  max-width: min(1400px, 94vw);
+}
+
 :global(html[data-theme='vice']) .productVisual {
+  margin-bottom: 0;
+  padding-bottom: 0;
   background: radial-gradient(ellipse at 50% 60%, rgb(255 45 149 / 24%), transparent 63%), #1a0730;
+}
+
+:global(html[data-theme='vice']) .productDetails {
+  padding-top: 6px;
+}
+
+:global(html[data-theme='vice']) .productName {
+  margin-top: 0;
+}
+
+:global(html[data-theme='vice']) .productPrice {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+:global(html[data-theme='vice']) .transferAmount {
+  font-size: clamp(22px, 2vw, 30px);
 }
 
 :global(html[data-theme='vice']) .productVisual::before,
@@ -3065,8 +3121,8 @@
 }
 
 :global(html[data-theme='vice']) .desktopNav a {
-  padding-inline: clamp(10px, 1.2vw, 24px);
-  font-size: clamp(15px, 1.25vw, 20px);
+  padding-inline: 0;
+  font-size: clamp(11px, 1.25vw, 20px);
 }
 
 :global(html[data-theme='vice']) .heroFloaters {

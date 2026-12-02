@@ -10,6 +10,7 @@ import { RodsquareScrambleText } from './rodsquare-scramble-text'
 import { RodsquareStickerGrid } from './rodsquare-sticker-grid'
 import { RodsquareStickerAlertButton } from './rodsquare-sticker-alert-button'
 import { RodsquareSpotlight } from './rodsquare-spotlight'
+import { CartLink } from './cart-link'
 import styles from './rodsquare-store.module.css'
 
 const spotlightSlugs = [
@@ -39,10 +40,13 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
       <header className={styles.header} data-site-header>
         <nav
           className={`${styles.desktopNav} ${styles.desktopNavLeft}`}
-          aria-label="Navegación principal, Tienda"
+          aria-label="Navegación principal, Tienda y Personalizar"
         >
           <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
             Tienda
+          </a>
+          <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
+            Personalizar
           </a>
         </nav>
 
@@ -52,13 +56,11 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
 
         <nav
           className={`${styles.desktopNav} ${styles.desktopNavRight}`}
-          aria-label="Navegación principal, Personalizar, Stickers y Contacto"
+          aria-label="Navegación principal, Stickers, Contacto y Carrito"
         >
-          <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
-            Personalizar
-          </a>
           <a href="/#sticker-title">Stickers</a>
           <a href="mailto:contacto@megachido.com">Contacto</a>
+          <CartLink />
         </nav>
 
         <details className={styles.mobileMenu}>
@@ -75,6 +77,7 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
             </a>
             <a href="/#sticker-title">Stickers</a>
             <a href="mailto:contacto@megachido.com">Contacto</a>
+            <CartLink />
           </nav>
         </details>
       </header>

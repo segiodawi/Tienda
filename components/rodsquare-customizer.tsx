@@ -4,14 +4,14 @@ import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties } fro
 import { ArrowUpRight, RotateCcw, Upload } from 'lucide-react'
 import { RodsquareProductEffects, SiteFooter, SiteHeader } from '@/components/rodsquare-store'
 import { RodsquareDesignGallery } from '@/components/rodsquare-design-gallery'
+import { RodsquareInkTitle } from '@/components/rodsquare-ink-title'
 import storeStyles from '@/components/rodsquare-store.module.css'
 import styles from './rodsquare-customizer.module.css'
 
 type ShirtSide = 'frente' | 'espalda'
 type ShirtColor = 'negra' | 'blanca'
 type DesignMode = 'texto' | 'imagen'
-type PrintPosition = 'pecho' | 'centro'
-type PrintFont = 'pixel' | 'sans' | 'serif'
+type PrintFont = 'pixel' | 'sans' | 'serif' | 'mono' | 'impact'
 
 type Artwork = {
   name: string
@@ -24,7 +24,10 @@ type SideDesign = {
   printColor: string
   printFont: PrintFont
   printSize: number
-  printPosition: PrintPosition
+  positionX: number
+  positionY: number
+  artworkSize: number
+  rotation: number
   artwork: Artwork | null
 }
 
@@ -38,12 +41,24 @@ const printColors = [
   { label: 'Rojo', hex: '#f00d2e' },
   { label: 'Cian', hex: '#00e4e8' },
   { label: 'Negro', hex: '#101010' },
+  { label: 'Amarillo', hex: '#ffe14d' },
+  { label: 'Rosa', hex: '#ff66a8' },
+  { label: 'Azul', hex: '#377dff' },
+  { label: 'Verde', hex: '#56cf87' },
 ]
 
 const fontOptions: { id: PrintFont; label: string; family: string }[] = [
   { id: 'pixel', label: 'Pixel', family: "'VT323', 'Courier New', monospace" },
   { id: 'sans', label: 'Sans', family: 'Arial, Helvetica, sans-serif' },
   { id: 'serif', label: 'Serif', family: 'Georgia, serif' },
+  { id: 'mono', label: 'Mono', family: "'Courier New', monospace" },
+  { id: 'impact', label: 'Impact', family: 'Impact, sans-serif' },
+]
+
+const printPositions = [
+  { label: 'Superior', top: 39 },
+  { label: 'Centro', top: 49 },
+  { label: 'Inferior', top: 59 },
 ]
 
 const sizes = ['M', 'L', 'XL', 'XXL'] as const
@@ -58,7 +73,10 @@ const initialDesigns: Record<ShirtSide, SideDesign> = {
     printColor: printColors[1].hex,
     printFont: 'pixel',
     printSize: 20,
-    printPosition: 'centro',
+    positionX: 50,
+    positionY: 49,
+    artworkSize: 100,
+    rotation: 0,
     artwork: null,
   },
   espalda: {
@@ -67,7 +85,10 @@ const initialDesigns: Record<ShirtSide, SideDesign> = {
     printColor: printColors[1].hex,
     printFont: 'pixel',
     printSize: 20,
-    printPosition: 'centro',
+    positionX: 50,
+    positionY: 49,
+    artworkSize: 100,
+    rotation: 0,
     artwork: null,
   },
 }
@@ -217,14 +238,15 @@ export function RodsquareCustomizer() {
   const selectedFont = fontOptions.find((font) => font.id === activeDesign.printFont) ?? fontOptions[0]
   const sideDesignSummary = (side: ShirtSide, design: SideDesign) => {
     const sideLabel = side === 'frente' ? 'Frente' : 'Espalda'
+    const placement = `posición horizontal ${design.positionX}%, vertical ${design.positionY}%, rotación ${design.rotation}°`
     if (design.mode === 'texto') {
       const text = design.text.trim()
       if (!text) return `${sideLabel}: sin estampado`
       const colorLabel = printColors.find((color) => color.hex === design.printColor)?.label.toLowerCase() ?? 'personalizado'
       const fontLabel = fontOptions.find((font) => font.id === design.printFont)?.label ?? 'Pixel'
-      return `${sideLabel}: texto “${text}” en color ${colorLabel}, fuente ${fontLabel}, tamaño ${design.printSize} px`
+      return `${sideLabel}: texto “${text}” en color ${colorLabel}, fuente ${fontLabel}, tamaño ${design.printSize} px, ${placement}`
     }
-    return design.artwork ? `${sideLabel}: archivo ${design.artwork.name}` : `${sideLabel}: archivo pendiente de subir`
+    return design.artwork ? `${sideLabel}: archivo ${design.artwork.name}, escala ${design.artworkSize}%, ${placement}` : `${sideLabel}: archivo pendiente de subir`
   }
   const hasArtwork = (['frente', 'espalda'] as const).some(
     (side) => designs[side].mode === 'imagen' && designs[side].artwork,
@@ -253,7 +275,7 @@ export function RodsquareCustomizer() {
         <header className={styles.intro}>
           <p className={styles.kicker}><span aria-hidden="true">■</span> TALLER MEGACHIDO / PERSONALIZACIÓN</p>
           <div className={styles.introRow}>
-            <h1 className={styles.title}>Tu idea.<br /><span>Tu polera.</span></h1>
+            <RodsquareInkTitle />
             <p className={styles.description}>
               Elige la base, arma tu estampado y mira cómo queda. Después te enviamos una cotización antes de imprimir.
             </p>
@@ -301,7 +323,11 @@ export function RodsquareCustomizer() {
                   <img className={styles.teeHighlights} src={shirtImages[activeSide]} alt="" />
                   <div
                     className={styles.printArea}
-                    style={{ top: activeDesign.printPosition === 'pecho' ? '39%' : '49%' }}
+                    style={{
+                      left: `${activeDesign.positionX}%`,
+                      top: `${activeDesign.positionY}%`,
+                      transform: `translate(-50%, -50%) rotate(${activeDesign.rotation}deg)`,
+                    }}
                   >
                     {activeDesign.mode === 'texto' && activeDesign.text.trim() ? (
                       <span
@@ -315,7 +341,7 @@ export function RodsquareCustomizer() {
                         {activeDesign.text}
                       </span>
                     ) : activeDesign.mode === 'imagen' && activeDesign.artwork ? (
-                      <img className={styles.artworkPreview} src={activeDesign.artwork.url} alt="" />
+                      <img className={styles.artworkPreview} src={activeDesign.artwork.url} alt="" style={{ width: `${activeDesign.artworkSize}%` }} />
                     ) : null}
                   </div>
                 </div>
@@ -445,7 +471,39 @@ export function RodsquareCustomizer() {
                 </div>
               )}
 
+              {activeDesign.mode === 'imagen' && (
+                <label className={styles.rangeField} htmlFor="artwork-size">
+                  <span className={styles.fieldLabel}>Escala de imagen <b>{activeDesign.artworkSize}%</b></span>
+                  <input id="artwork-size" type="range" min="50" max="150" step="10" value={activeDesign.artworkSize} onChange={(event) => updateActiveDesign({ artworkSize: Number(event.target.value) })} />
+                </label>
+              )}
+
               <fieldset className={styles.choiceFieldset}>
+                <legend className={styles.fieldLabel}>Ubicación del estampado</legend>
+                <div className={styles.positionOptions}>
+                  {printPositions.map((position) => (
+                    <button key={position.label} className={styles.fontButton} type="button" aria-pressed={activeDesign.positionY === position.top} onClick={() => updateActiveDesign({ positionY: position.top })}>
+                      {position.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <label className={styles.rangeField} htmlFor="print-position-x">
+                <span className={styles.fieldLabel}>Posición horizontal <b>{activeDesign.positionX}%</b></span>
+                <input id="print-position-x" type="range" min="40" max="60" value={activeDesign.positionX} onChange={(event) => updateActiveDesign({ positionX: Number(event.target.value) })} />
+              </label>
+              <label className={styles.rangeField} htmlFor="print-position-y">
+                <span className={styles.fieldLabel}>Posición vertical <b>{activeDesign.positionY}%</b></span>
+                <input id="print-position-y" type="range" min="30" max="65" value={activeDesign.positionY} onChange={(event) => updateActiveDesign({ positionY: Number(event.target.value) })} />
+              </label>
+
+              <label className={styles.rangeField} htmlFor="print-rotation">
+                <span className={styles.fieldLabel}>Rotación <b>{activeDesign.rotation}°</b></span>
+                <input id="print-rotation" type="range" min="-45" max="45" step="5" value={activeDesign.rotation} onChange={(event) => updateActiveDesign({ rotation: Number(event.target.value) })} />
+              </label>
+
+              {activeDesign.mode === 'texto' && <fieldset className={styles.choiceFieldset}>
                 <legend className={styles.fieldLabel}>Color de estampado</legend>
                 <div className={styles.swatchRow}>
                   {printColors.map((color) => (
@@ -463,7 +521,7 @@ export function RodsquareCustomizer() {
                     </label>
                   ))}
                 </div>
-              </fieldset>
+              </fieldset>}
             </section>
 
             <section className={styles.editorSection} aria-labelledby="shirt-title">
