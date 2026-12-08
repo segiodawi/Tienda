@@ -9,6 +9,12 @@ const cookieName = 'megachido_radio'
 const tokenPattern = /^[a-f0-9]{64}$/
 const visitorId = (token: string) => createHash('sha256').update(token).digest('hex')
 const response = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+const isSameOrigin = (request: NextRequest, origin: string) => {
+  let originHost: string
+  try { originHost = new URL(origin).host } catch { return false }
+  const requestHost = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim() || request.headers.get('host')
+  return originHost === requestHost
+}
 
 export async function GET(request: NextRequest) {
   const current = request.cookies.get(cookieName)?.value
@@ -27,7 +33,7 @@ export async function POST(request: NextRequest) {
   const token = request.cookies.get(cookieName)?.value
   if (!token || !tokenPattern.test(token)) return response({ error: 'Recarga la página para configurar tu radio.' }, 401)
   const origin = request.headers.get('origin')
-  if (!origin || origin !== request.nextUrl.origin || !request.headers.get('content-type')?.startsWith('application/json')) return response({ error: 'Solicitud inválida.' }, 403)
+  if (!origin || !isSameOrigin(request, origin) || !request.headers.get('content-type')?.startsWith('application/json')) return response({ error: 'Solicitud inválida.' }, 403)
   if (Number(request.headers.get('content-length') ?? 0) > 220000) return response({ error: 'Solicitud demasiado grande.' }, 413)
   let body: unknown
   try {
