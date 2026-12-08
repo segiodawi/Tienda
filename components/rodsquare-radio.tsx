@@ -84,7 +84,7 @@ export function RodsquareRadio() {
       setCurrent(index)
       setStatus('connecting')
       if (!('youtube' in stations[index])) {
-        audio.src = `https://ice6.somafm.com/${stations[index].stream}-128-mp3`
+        audio.src = `/api/radio/stream/${stations[index].stream}`
         audio.volume = volume
         audio.load()
         void audio.play().catch(() => { if (playbackAttemptRef.current === attempt) setStatus('error') })
