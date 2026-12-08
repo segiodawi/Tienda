@@ -1,5 +1,12 @@
 import { integer, pgTable, primaryKey, text, timestamp } from 'drizzle-orm/pg-core'
 
+export const radioPreferences = pgTable('radio_preferences', {
+  visitorId: text('visitor_id').primaryKey(),
+  playlistId: text('playlist_id').notNull(),
+  logoUrl: text('logo_url').notNull().default(''),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+})
+
 export const designLikes = pgTable(
   'design_likes',
   {

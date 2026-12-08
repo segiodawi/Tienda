@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { RodsquareThemeToggle } from '@/components/rodsquare-theme-toggle'
+import { RodsquareRadio } from '@/components/rodsquare-radio'
 
 export const metadata: Metadata = {
   title: 'MEGACHIDO | Tienda',
@@ -33,6 +34,7 @@ export default function RootLayout({
       <body className="antialiased">
         {children}
         <RodsquareThemeToggle />
+        <RodsquareRadio />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
