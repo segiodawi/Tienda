@@ -30,7 +30,7 @@ const tickerMessages = [
 ]
 
 type SiteHeaderProps = {
-  currentPage?: 'store' | 'customizer'
+  currentPage?: 'store' | 'customizer' | 'videos'
 }
 
 export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
@@ -40,13 +40,16 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
       <header className={styles.header} data-site-header>
         <nav
           className={`${styles.desktopNav} ${styles.desktopNavLeft}`}
-          aria-label="Navegación principal, Tienda y Personalizar"
+          aria-label="Navegación principal, Tienda, Personalizar y Videos"
         >
           <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
             Tienda
           </a>
           <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
             Personalizar
+          </a>
+          <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
+            Videos
           </a>
         </nav>
 
@@ -74,6 +77,9 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
             </a>
             <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
               Personalizar
+            </a>
+            <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
+              Videos
             </a>
             <a href="/#sticker-title">Stickers</a>
             <a href="mailto:contacto@megachido.com">Contacto</a>
