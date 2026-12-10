@@ -40,16 +40,13 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
       <header className={styles.header} data-site-header>
         <nav
           className={`${styles.desktopNav} ${styles.desktopNavLeft}`}
-          aria-label="Navegación principal, Tienda, Personalizar y Videos"
+          aria-label="Navegación principal, Tienda y Personalizar"
         >
           <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
             Tienda
           </a>
           <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
             Personalizar
-          </a>
-          <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
-            Videos
           </a>
         </nav>
 
@@ -59,10 +56,12 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
 
         <nav
           className={`${styles.desktopNav} ${styles.desktopNavRight}`}
-          aria-label="Navegación principal, Stickers, Contacto y Carrito"
+          aria-label="Navegación principal, Stickers, Videos chidos y Carrito"
         >
           <a href="/#sticker-title">Stickers</a>
-          <a href="mailto:contacto@megachido.com">Contacto</a>
+          <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
+            Videos chidos
+          </a>
           <CartLink />
         </nav>
 
@@ -78,11 +77,10 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
             <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
               Personalizar
             </a>
-            <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
-              Videos
-            </a>
             <a href="/#sticker-title">Stickers</a>
-            <a href="mailto:contacto@megachido.com">Contacto</a>
+            <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
+              Videos chidos
+            </a>
             <CartLink />
           </nav>
         </details>

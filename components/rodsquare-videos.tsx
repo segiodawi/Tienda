@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import useSWR from 'swr'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { RodsquareScrambleText } from './rodsquare-scramble-text'
+import { RodsquareVideosExtras } from './rodsquare-videos-extras'
 import styles from './rodsquare-videos.module.css'
 
 const PLAYLIST_ID = 'PLnBnYNTQGz3IOOzLMBYLnk1KORCAkWAXF'
@@ -195,6 +196,7 @@ export function RodsquareVideos() {
   const isEmpty = videoIds.length === 0 && status !== 'loading' && status !== 'error'
   return (
     <section className={`${styles.videos} ${cinemaMode ? styles.cinema : ''}`} id="videos" aria-labelledby="videos-title">
+      <RodsquareVideosExtras videoIds={videoIds} />
       <div className={styles.hero}>
         {currentId && (
           <img className={styles.poster} src={`https://i.ytimg.com/vi/${currentId}/hqdefault.jpg`} alt="" />
