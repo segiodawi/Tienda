@@ -16,7 +16,8 @@ export function RodsquareCursor() {
   const tearRefs = useRef<Array<HTMLSpanElement | null>>([])
 
   useEffect(() => {
-    setPortalRoot(document.body)
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (hasFinePointer) setPortalRoot(document.body)
   }, [])
 
   useEffect(() => {

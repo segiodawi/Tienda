@@ -11,6 +11,7 @@ import { RodsquareStickerGrid } from './rodsquare-sticker-grid'
 import { RodsquareStickerAlertButton } from './rodsquare-sticker-alert-button'
 import { RodsquareSpotlight } from './rodsquare-spotlight'
 import { CartLink } from './cart-link'
+import { RodsquareHeroVideo } from './rodsquare-hero-video'
 import styles from './rodsquare-store.module.css'
 
 const spotlightSlugs = [
@@ -184,18 +185,7 @@ export function RodsquareStore() {
 
       <main id="contenido">
         <section className={styles.hero} id="inicio" aria-labelledby="hero-title">
-          <video
-            className={styles.heroVideo}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-UdvBYEkexmPAhkEdr3AX4lS6FBaEFG.png"
-            aria-hidden="true"
-          >
-            <source src="https://rodsquare.online/wp-content/uploads/2026/05/Videos-Chidos-21.mp4" type="video/mp4" />
-          </video>
+          <RodsquareHeroVideo className={styles.heroVideo} />
           <div className={styles.heroTexture} aria-hidden="true" />
           <div className={styles.heroFloaters} aria-hidden="true">
             {products.slice(0, 8).map((product, index) => (

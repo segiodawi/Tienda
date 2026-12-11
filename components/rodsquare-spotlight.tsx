@@ -31,12 +31,13 @@ export function RodsquareSpotlight({ product, index }: RodsquareSpotlightProps) 
     if (!section || !video || !source) return
 
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const desktopPreference = window.matchMedia('(min-width: 768px)')
     let isNearViewport = false
     let hasSource = false
     let lastRecoveryAt = 0
 
     const playVideo = () => {
-      if (!isNearViewport || document.hidden || motionPreference.matches) return
+      if (!isNearViewport || document.hidden || motionPreference.matches || !desktopPreference.matches) return
 
       if (!hasSource) {
         video.src = source

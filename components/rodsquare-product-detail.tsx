@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { formatBob, products, type StoreProduct } from '@/lib/products'
 import { useCart } from '@/lib/use-cart'
 import { RodsquareProductCard } from './rodsquare-product-card'
+import { RodsquareHeroVideo } from './rodsquare-hero-video'
 import { RodsquareProductEffects, SiteFooter, SiteHeader, StickerGiftSection } from './rodsquare-store'
 import styles from './rodsquare-store.module.css'
 import p from './rodsquare-product-detail.module.css'
@@ -217,14 +218,7 @@ export function RodsquareProductDetail({ product }: RodsquareProductDetailProps)
       <SiteHeader />
       <main className={p.page}>
         <section className={p.hero} aria-labelledby="product-title">
-          <video
-            className={p.video}
-            autoPlay muted loop playsInline preload="metadata"
-            poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-UdvBYEkexmPAhkEdr3AX4lS6FBaEFG.png"
-            aria-hidden="true"
-          >
-            <source src={product.backgroundVideo ?? 'https://rodsquare.online/wp-content/uploads/2026/05/Videos-Chidos-21.mp4'} type="video/mp4" />
-          </video>
+          <RodsquareHeroVideo className={p.video} source={product.backgroundVideo ?? undefined} />
           <div className={p.overlay} aria-hidden="true" />
 
           <div className={p.shell}>
