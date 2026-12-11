@@ -13,6 +13,7 @@
 
 .hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   background: #000;
 }
@@ -31,10 +32,32 @@
 .poster {
   position: absolute;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   filter: saturate(1.15);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+  filter: blur(22px) saturate(1.2);
+  transform: scale(1.12);
+}
+
+.backdropFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border: 0;
+  transform: translate(-50%, -50%);
 }
 
 .heroInner {
@@ -554,5 +577,9 @@
   .videos * {
     animation: none !important;
     transition: none !important;
+  }
+
+  .backdrop {
+    display: none;
   }
 }

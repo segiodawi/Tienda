@@ -106,6 +106,7 @@ export function RodsquareVideos() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [status, setStatus] = useState<VideoStatus>('loading')
   const [cinemaMode, setCinemaMode] = useState(false)
+  const [playerVideoId, setPlayerVideoId] = useState<string>()
   const videosRef = useRef<PlaylistVideo[]>([])
   const currentIndexRef = useRef(0)
 
@@ -133,6 +134,7 @@ export function RodsquareVideos() {
     function sync(target: YouTubePlayer) {
       setStatus((previous) => (previous === 'loading' ? 'ready' : previous))
       const { video_id: id, title } = target.getVideoData()
+      if (id) setPlayerVideoId(id)
       if (id && title) setPlayerTitles((previous) => (previous[id] === title ? previous : { ...previous, [id]: title }))
     }
 
@@ -208,14 +210,26 @@ export function RodsquareVideos() {
   }
 
   const currentId = videoIds[currentIndex]
+  const heroVideoId = playerVideoId ?? currentId
   const currentTitle = currentId ? (titles[currentId] ?? '') : ''
   const isEmpty = Boolean(data && videoIds.length === 0)
   return (
     <section className={`${styles.videos} ${cinemaMode ? styles.cinema : ''}`} id="videos" aria-labelledby="videos-title">
       <RodsquareVideosExtras videoIds={videoIds} total={total} />
       <div className={styles.hero}>
-        {currentId && (
-          <img className={styles.poster} src={`https://i.ytimg.com/vi/${currentId}/hqdefault.jpg`} alt="" />
+        {heroVideoId && (
+          <>
+            <img className={styles.poster} src={`https://i.ytimg.com/vi/${heroVideoId}/hqdefault.jpg`} alt="" />
+            <div className={styles.backdrop} aria-hidden="true">
+              <iframe
+                className={styles.backdropFrame}
+                src={`https://www.youtube-nocookie.com/embed/${heroVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${heroVideoId}&playsinline=1&rel=0&modestbranding=1&disablekb=1`}
+                title="Fondo de video"
+                tabIndex={-1}
+                allow="autoplay; encrypted-media"
+              />
+            </div>
+          </>
         )}
 
         <div className={styles.heroInner}>

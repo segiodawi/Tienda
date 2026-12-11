@@ -1,5 +1,5 @@
 import { RodsquareVideos } from './rodsquare-videos'
-import { SiteHeader } from './rodsquare-store'
+import { SiteFooter, SiteHeader } from './rodsquare-store'
 import storeStyles from './rodsquare-store.module.css'
 import styles from './rodsquare-videos-page.module.css'
 
@@ -14,6 +14,8 @@ export function RodsquareVideosPage() {
       <main id="contenido" className={styles.main}>
         <RodsquareVideos />
       </main>
+
+      <SiteFooter />
     </div>
   )
 }
