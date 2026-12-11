@@ -1448,6 +1448,40 @@
   }
 }
 
+@media (max-width: 760px) {
+  .header,
+  .stickyEffects {
+    background: #050505;
+    backdrop-filter: none;
+  }
+
+  .hero {
+    background: #030303 url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-UdvBYEkexmPAhkEdr3AX4lS6FBaEFG.png') center 42% / cover no-repeat;
+  }
+
+  .heroVideo {
+    display: none;
+  }
+
+  .heroFloaters img {
+    mix-blend-mode: normal;
+  }
+
+  .heroFloaters img:nth-child(n + 5),
+  .catalogFloater:nth-child(n + 7),
+  .spotlightBackdrop {
+    display: none;
+  }
+
+  .catalogFloater {
+    mix-blend-mode: normal;
+  }
+
+  .crtOverlay::before {
+    animation: none;
+  }
+}
+
 @media (max-width: 420px) {
   .hero {
     min-height: 390px;

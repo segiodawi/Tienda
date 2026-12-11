@@ -183,9 +183,10 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -40%;
+  left: 0;
   width: 30%;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: translateX(-133%);
   animation: shine 2.6s ease-in-out infinite;
 }
 
@@ -519,7 +520,7 @@
 @keyframes shine {
   60%,
   100% {
-    left: 120%;
+    transform: translateX(400%);
   }
 }
 
@@ -570,6 +571,17 @@
 
   .thumb {
     flex-basis: 126px;
+  }
+
+  .poster {
+    filter: blur(18px) saturate(1.2);
+    transform: scale(1.12);
+  }
+
+  .cta::after,
+  .ctaPlaylist,
+  .ctaCinema {
+    animation: none;
   }
 }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import useSWRInfinite from 'swr/infinite'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { RodsquareScrambleText } from './rodsquare-scramble-text'
@@ -98,7 +98,20 @@ function videoLabel(titles: VideoTitles, id: string, index: number) {
   return titles[id] ?? `Video ${index + 1}`
 }
 
+const DESKTOP_QUERY = '(min-width: 721px)'
+
+function subscribeToDesktop(onChange: () => void) {
+  const query = window.matchMedia(DESKTOP_QUERY)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_QUERY).matches
+}
+
 export function RodsquareVideos() {
+  const isDesktop = useSyncExternalStore(subscribeToDesktop, getDesktopSnapshot, () => false)
   const hostRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<YouTubePlayer | null>(null)
@@ -220,15 +233,17 @@ export function RodsquareVideos() {
         {heroVideoId && (
           <>
             <img className={styles.poster} src={`https://i.ytimg.com/vi/${heroVideoId}/hqdefault.jpg`} alt="" />
-            <div className={styles.backdrop} aria-hidden="true">
-              <iframe
-                className={styles.backdropFrame}
-                src={`https://www.youtube-nocookie.com/embed/${heroVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${heroVideoId}&playsinline=1&rel=0&modestbranding=1&disablekb=1`}
-                title="Fondo de video"
-                tabIndex={-1}
-                allow="autoplay; encrypted-media"
-              />
-            </div>
+            {isDesktop && (
+              <div className={styles.backdrop} aria-hidden="true">
+                <iframe
+                  className={styles.backdropFrame}
+                  src={`https://www.youtube-nocookie.com/embed/${heroVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${heroVideoId}&playsinline=1&rel=0&modestbranding=1&disablekb=1`}
+                  title="Fondo de video"
+                  tabIndex={-1}
+                  allow="autoplay; encrypted-media"
+                />
+              </div>
+            )}
           </>
         )}
 

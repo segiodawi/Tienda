@@ -178,6 +178,17 @@
   }
 }
 
+@media (max-width: 760px) {
+  .flicker,
+  .tracking {
+    display: none;
+  }
+
+  .tear {
+    backdrop-filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tracking,
   .flicker,

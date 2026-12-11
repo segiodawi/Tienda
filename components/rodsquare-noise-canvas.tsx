@@ -19,8 +19,9 @@ export function RodsquareNoiseCanvas({ className }: RodsquareNoiseCanvasProps) {
     let imageData: ImageData | null = null
 
     const drawNoise = () => {
-      const width = Math.max(1, Math.min(640, Math.ceil(window.innerWidth / 2)))
-      const height = Math.max(1, Math.min(360, Math.ceil(window.innerHeight / 2)))
+      const resolutionScale = window.innerWidth <= 720 ? 4 : 2
+      const width = Math.max(1, Math.min(640, Math.ceil(window.innerWidth / resolutionScale)))
+      const height = Math.max(1, Math.min(360, Math.ceil(window.innerHeight / resolutionScale)))
 
       if (canvas.width !== width || canvas.height !== height || !imageData) {
         canvas.width = width
