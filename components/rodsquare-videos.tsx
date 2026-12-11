@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import useSWR from 'swr'
+import useSWRInfinite from 'swr/infinite'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { RodsquareScrambleText } from './rodsquare-scramble-text'
 import { RodsquareVideosExtras } from './rodsquare-videos-extras'
@@ -32,12 +32,8 @@ const statusByPlayerState: Partial<Record<number, VideoStatus>> = {
 }
 
 type YouTubePlayer = {
-  getPlaylist: () => string[] | undefined
-  getPlaylistIndex: () => number
   getVideoData: () => { video_id?: string; title?: string }
-  playVideoAt: (index: number) => void
-  previousVideo: () => void
-  nextVideo: () => void
+  loadVideoById: (videoId: string) => void
   destroy: () => void
 }
 
@@ -60,6 +56,8 @@ type YouTubeWindow = Window & {
   onYouTubeIframeAPIReady?: () => void
 }
 
+type PlaylistVideo = { id: string; title: string; available: boolean }
+type PlaylistPage = { videos: PlaylistVideo[]; total: number; nextCursor: string | null }
 type VideoTitles = Record<string, string>
 
 let youtubeApiPromise: Promise<void> | undefined
@@ -90,22 +88,10 @@ function loadYouTubeApi() {
   return youtubeApiPromise
 }
 
-async function fetchVideoTitles(joinedIds: string): Promise<VideoTitles> {
-  const ids = joinedIds.split(',')
-  const results = await Promise.all(
-    ids.map(async (id) => {
-      try {
-        const watchUrl = `https://www.youtube.com/watch?v=${id}`
-        const response = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(watchUrl)}`)
-        if (!response.ok) return null
-        const data = (await response.json()) as { title?: string }
-        return data.title ? ([id, data.title] as const) : null
-      } catch {
-        return null
-      }
-    }),
-  )
-  return Object.fromEntries(results.filter((entry) => entry !== null))
+async function fetchPlaylist(url: string): Promise<PlaylistPage> {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error('No se pudo cargar la playlist')
+  return response.json()
 }
 
 function videoLabel(titles: VideoTitles, id: string, index: number) {
@@ -116,16 +102,26 @@ export function RodsquareVideos() {
   const hostRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<YouTubePlayer | null>(null)
-  const [videoIds, setVideoIds] = useState<string[]>([])
   const [playerTitles, setPlayerTitles] = useState<VideoTitles>({})
   const [currentIndex, setCurrentIndex] = useState(0)
   const [status, setStatus] = useState<VideoStatus>('loading')
   const [cinemaMode, setCinemaMode] = useState(false)
+  const videosRef = useRef<PlaylistVideo[]>([])
+  const currentIndexRef = useRef(0)
 
-  const { data: fetchedTitles } = useSWR(videoIds.length ? videoIds.join(',') : null, fetchVideoTitles, {
-    revalidateOnFocus: false,
-  })
-  const titles: VideoTitles = { ...fetchedTitles, ...playerTitles }
+  const { data, error, size, setSize, isValidating, mutate } = useSWRInfinite<PlaylistPage>(
+    (index, previous) => index === 0 ? '/api/playlist' : previous?.nextCursor ? `/api/playlist?cursor=${encodeURIComponent(previous.nextCursor)}` : null,
+    fetchPlaylist,
+    { revalidateOnFocus: false, revalidateFirstPage: false, shouldRetryOnError: false },
+  )
+  const videos = data?.flatMap((page) => page.videos) ?? []
+  const videoIds = videos.map((video) => video.id)
+  const titles: VideoTitles = { ...Object.fromEntries(videos.map((video) => [video.id, video.title])), ...playerTitles }
+  const total = data?.[0]?.total
+  const hasMore = Boolean(data?.[data.length - 1]?.nextCursor)
+  const isLoadingMore = isValidating && size > (data?.length ?? 0)
+  videosRef.current = videos
+  currentIndexRef.current = currentIndex
 
   useEffect(() => {
     const host = hostRef.current
@@ -135,8 +131,6 @@ export function RodsquareVideos() {
     host.appendChild(mount)
 
     function sync(target: YouTubePlayer) {
-      setVideoIds(target.getPlaylist() ?? [])
-      setCurrentIndex(target.getPlaylistIndex())
       setStatus((previous) => (previous === 'loading' ? 'ready' : previous))
       const { video_id: id, title } = target.getVideoData()
       if (id && title) setPlayerTitles((previous) => (previous[id] === title ? previous : { ...previous, [id]: title }))
@@ -154,6 +148,14 @@ export function RodsquareVideos() {
               sync(event.target)
               const nextStatus = statusByPlayerState[event.data]
               if (nextStatus) setStatus(nextStatus)
+              if (event.data === PLAYER_STATE.ENDED) {
+                const nextIndex = videosRef.current.findIndex((video, index) => index > currentIndexRef.current && video.available)
+                if (nextIndex !== -1) {
+                  currentIndexRef.current = nextIndex
+                  setCurrentIndex(nextIndex)
+                  event.target.loadVideoById(videosRef.current[nextIndex].id)
+                }
+              }
             },
             onError: () => setStatus('error'),
           },
@@ -183,20 +185,34 @@ export function RodsquareVideos() {
     strip?.scrollBy({ left: direction * strip.clientWidth * 0.8, behavior: 'smooth' })
   }
 
+  function playVideo(index: number) {
+    const video = videos[index]
+    if (!video?.available || !playerRef.current) return
+    currentIndexRef.current = index
+    setCurrentIndex(index)
+    playerRef.current.loadVideoById(video.id)
+  }
+
+  function playAdjacentVideo(direction: 1 | -1) {
+    for (let index = currentIndex + direction; index >= 0 && index < videos.length; index += direction) {
+      if (videos[index].available) {
+        playVideo(index)
+        return
+      }
+    }
+  }
+
   function playRandomVideo() {
-    const player = playerRef.current
-    if (!player || videoIds.length === 0) return
-    const otherIndexes = videoIds.map((_, index) => index).filter((index) => index !== currentIndex)
-    const candidates = otherIndexes.length > 0 ? otherIndexes : [currentIndex]
-    player.playVideoAt(candidates[Math.floor(Math.random() * candidates.length)])
+    const candidates = videos.map((video, index) => video.available && index !== currentIndex ? index : -1).filter((index) => index >= 0)
+    if (candidates.length > 0) playVideo(candidates[Math.floor(Math.random() * candidates.length)])
   }
 
   const currentId = videoIds[currentIndex]
   const currentTitle = currentId ? (titles[currentId] ?? '') : ''
-  const isEmpty = videoIds.length === 0 && status !== 'loading' && status !== 'error'
+  const isEmpty = Boolean(data && videoIds.length === 0)
   return (
     <section className={`${styles.videos} ${cinemaMode ? styles.cinema : ''}`} id="videos" aria-labelledby="videos-title">
-      <RodsquareVideosExtras videoIds={videoIds} />
+      <RodsquareVideosExtras videoIds={videoIds} total={total} />
       <div className={styles.hero}>
         {currentId && (
           <img className={styles.poster} src={`https://i.ytimg.com/vi/${currentId}/hqdefault.jpg`} alt="" />
@@ -244,21 +260,27 @@ export function RodsquareVideos() {
           </div>
 
           <aside className={styles.playlist} aria-label="Lista de videos">
-            <p className={styles.playlistBar}>playlist.txt ({videoIds.length})</p>
+            <p className={styles.playlistBar}>playlist.txt ({videoIds.length}{total ? ` de ${total}` : ''})</p>
             <div className={styles.playlistBody}>
-              {isEmpty ? (
-                <p className={styles.empty}>Esta playlist no tiene videos públicos.</p>
-              ) : (
-                <ol className={styles.playlistItems}>
-                  {videoIds.map((id, index) => (
-                    <li key={`${id}-${index}`}>
-                      <button type="button" aria-pressed={index === currentIndex} onClick={() => playerRef.current?.playVideoAt(index)}>
-                        {index + 1}. {videoLabel(titles, id, index)}
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              )}
+              {!data && !error && <p className={styles.empty}>Cargando playlist...</p>}
+              {isEmpty && <p className={styles.empty}>Esta playlist no tiene videos públicos.</p>}
+              <ol className={styles.playlistItems}>
+                {videos.map((video, index) => (
+                  <li key={`${video.id}-${index}`}>
+                    <button type="button" disabled={!video.available} aria-pressed={index === currentIndex} onClick={() => playVideo(index)}>
+                      {index + 1}. {videoLabel(titles, video.id, index)}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              {error && <p className={styles.playlistMessage} role="alert">No se pudieron cargar más videos. Intenta de nuevo.</p>}
+              {error ? (
+                <button type="button" className={styles.playlistMore} onClick={() => void mutate()}>Reintentar</button>
+              ) : hasMore ? (
+                <button type="button" className={styles.playlistMore} disabled={isLoadingMore} onClick={() => void setSize(size + 1)}>
+                  {isLoadingMore ? 'Cargando...' : 'Cargar más videos'}
+                </button>
+              ) : null}
             </div>
           </aside>
         </div>
@@ -267,7 +289,7 @@ export function RodsquareVideos() {
           type="button"
           className={`${styles.arrow} ${styles.arrowPrev}`}
           aria-label="Video anterior"
-          onClick={() => playerRef.current?.previousVideo()}
+          onClick={() => playAdjacentVideo(-1)}
         >
           <ChevronLeft aria-hidden="true" size={26} />
         </button>
@@ -275,7 +297,7 @@ export function RodsquareVideos() {
           type="button"
           className={`${styles.arrow} ${styles.arrowNext}`}
           aria-label="Video siguiente"
-          onClick={() => playerRef.current?.nextVideo()}
+          onClick={() => playAdjacentVideo(1)}
         >
           <ChevronRight aria-hidden="true" size={26} />
         </button>
@@ -302,7 +324,8 @@ export function RodsquareVideos() {
                 type="button"
                 className={styles.thumb}
                 aria-pressed={index === currentIndex}
-                onClick={() => playerRef.current?.playVideoAt(index)}
+                disabled={!videos[index].available}
+                onClick={() => playVideo(index)}
               >
                 <img
                   className={styles.thumbImage}

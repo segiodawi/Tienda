@@ -300,6 +300,34 @@
   padding: 8px;
 }
 
+.playlistItems button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.playlistMore {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #404040;
+  background: var(--gray);
+  color: #000;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.playlistMore:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.playlistMessage {
+  margin: 0;
+  padding: 8px 4px;
+  color: #000;
+}
+
 .arrow {
   position: absolute;
   top: 44%;

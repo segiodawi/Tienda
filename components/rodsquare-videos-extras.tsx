@@ -26,7 +26,7 @@ const FALLBACK_ART = [
 const WORD = 'PLAYLIST'
 const CHARACTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#'
 
-export function RodsquareVideosExtras({ videoIds }: { videoIds: string[] }) {
+export function RodsquareVideosExtras({ videoIds, total }: { videoIds: string[]; total?: number }) {
   const [tiles, setTiles] = useState(WORD.split(''))
   const [month, setMonth] = useState('')
 
@@ -74,7 +74,7 @@ export function RodsquareVideosExtras({ videoIds }: { videoIds: string[] }) {
           <h2 className={styles.flap} aria-label="Playlist">
             {tiles.map((letter, index) => <span className={styles.tile} aria-hidden="true" key={index}>{letter}</span>)}
           </h2>
-          <p className={styles.stamp}>{videoIds.length > 0 ? `${videoIds.length} videos en la playlist` : 'VIDEOS DE INTERNET'}</p>
+          <p className={styles.stamp}>{total ? `${total} videos en la playlist` : 'VIDEOS DE INTERNET'}</p>
         </div>
         <div className={styles.art} aria-hidden="true">
           {art.slice(5, 10).map((src, index) => <img key={`${src}-${index}`} src={src} alt="" loading="lazy" />)}
