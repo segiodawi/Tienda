@@ -1,11 +1,12 @@
 import Image from 'next/image'
 import { ArrowUpRight, Menu, TriangleAlert } from 'lucide-react'
-import { giftStickerImages, products } from '@/lib/products'
+import { featuredProductSlug, giftStickerImages, products } from '@/lib/products'
 import { RodsquareCursor } from './rodsquare-cursor'
 import { RodsquareNoiseCanvas } from './rodsquare-noise-canvas'
 import { RodsquareScrollEffects } from './rodsquare-scroll-effects'
 import { RodsquareViceScreenEffects } from './rodsquare-vice-screen-effects'
 import { RodsquareProductCard } from './rodsquare-product-card'
+import { RodsquareFeaturedProduct } from './rodsquare-featured-product'
 import { RodsquareScrambleText } from './rodsquare-scramble-text'
 import { RodsquareStickerGrid } from './rodsquare-sticker-grid'
 import { RodsquareStickerAlertButton } from './rodsquare-sticker-alert-button'
@@ -31,7 +32,28 @@ const tickerMessages = [
 ]
 
 type SiteHeaderProps = {
-  currentPage?: 'store' | 'customizer' | 'videos'
+  currentPage?: 'store' | 'customizer' | 'videos' | 'games'
+}
+
+function JuegosJoystick() {
+  return (
+    <svg
+      className={styles.juegosIcon}
+      viewBox="0 0 12 12"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g className={styles.juegosPalo}>
+        <path fill="#d63bff" d="M4 0h4v4H4z" />
+        <path fill="#f6c8ff" d="M5 1h1v1H5z" />
+        <path fill="#f2f2f0" d="M5 4h2v1H5z" />
+      </g>
+      <path fill="#f2f2f0" d="M5 5h2v2H5zM1 7h10v4H1zM0 9h12v3H0z" />
+      <path fill="#8d8d8b" d="M1 10h10v1H1z" />
+      <path fill="#d63bff" d="M8 8h2v1H8z" />
+    </svg>
+  )
 }
 
 export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
@@ -41,13 +63,21 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
       <header className={styles.header} data-site-header>
         <nav
           className={`${styles.desktopNav} ${styles.desktopNavLeft}`}
-          aria-label="Navegación principal, Tienda y Personalizar"
+          aria-label="Navegación principal, Tienda, Personalizar y Juegos"
         >
           <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
             Tienda
           </a>
           <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
             Personalizar
+          </a>
+          <a
+            className={styles.navJuegos}
+            href="/juegos"
+            aria-current={currentPage === 'games' ? 'page' : undefined}
+          >
+            <JuegosJoystick />
+            Juegos
           </a>
         </nav>
 
@@ -77,6 +107,14 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
             </a>
             <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
               Personalizar
+            </a>
+            <a
+              className={styles.navJuegos}
+              href="/juegos"
+              aria-current={currentPage === 'games' ? 'page' : undefined}
+            >
+              <JuegosJoystick />
+              Juegos
             </a>
             <a href="/#sticker-title">Stickers</a>
             <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
@@ -175,6 +213,8 @@ export function RodsquareStore() {
     const product = products.find((item) => item.slug === slug)
     return product ? [product] : []
   })
+  const featuredProduct = products.find((product) => product.slug === featuredProductSlug) ?? products[0]
+  const catalogProducts = products.filter((product) => product.slug !== featuredProduct.slug)
 
   return (
     <div className={styles.storefront}>
@@ -239,17 +279,20 @@ export function RodsquareStore() {
             })}
           </div>
           <div className={styles.productGrid}>
-            {products.map((product, index) => (
-              <RodsquareProductCard
-                key={product.slug}
-                product={product}
-                priority={index < 4}
-                scrambleIndex={index}
-                glowIndex={products
-                  .slice(0, index)
-                  .filter((previousProduct) => previousProduct.shirtColor === 'black').length}
-              />
-            ))}
+            <RodsquareFeaturedProduct product={featuredProduct} />
+            <div className={styles.catalogProducts}>
+              {catalogProducts.map((product, index) => (
+                <RodsquareProductCard
+                  key={product.slug}
+                  product={product}
+                  priority={index < 3}
+                  scrambleIndex={index}
+                  glowIndex={catalogProducts
+                    .slice(0, index)
+                    .filter((previousProduct) => previousProduct.shirtColor === 'black').length}
+                />
+              ))}
+            </div>
           </div>
         </section>
 

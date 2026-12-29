@@ -1,0 +1,255 @@
+.page {
+  --g-white: #f2f2f0;
+  --g-dim: #c4c4c4;
+  --g-line: #3a3a3a;
+  --j: #e8120c;
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background: #000;
+  color: var(--g-white);
+  font-family: var(--rs-pixel), 'VT323', monospace;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.page a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Portada del juego destacado */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(560px, calc(100svh - 66px));
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.heroBgImage {
+  object-fit: cover;
+}
+
+.heroBg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #000 0, rgba(0, 0, 0, 0.78) 32%, rgba(0, 0, 0, 0.12) 72%, rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+}
+
+.heroInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 380px) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(22px, 4vw, 56px);
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  /* Deja libre la franja inferior donde flotan el botón de tema y la radio del sitio. */
+  padding: 90px clamp(16px, 3vw, 40px) clamp(76px, 10vh, 112px);
+}
+
+.cover {
+  display: block;
+  border: 3px solid #fff;
+  background: #000;
+  box-shadow: 8px 8px 0 var(--j);
+  transition: transform 0.12s steps(3), box-shadow 0.12s steps(3);
+}
+
+.cover:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 4px 4px 0 var(--j);
+}
+
+.coverImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroInfo {
+  min-width: 0;
+}
+
+.heroInfo h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(46px, 7.2vw, 118px);
+  font-weight: 400;
+  line-height: 0.82;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 4px 4px 0 #000;
+}
+
+.meta {
+  margin: 14px 0 0;
+  color: #fff;
+  font-size: clamp(22px, 2vw, 30px);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.page .btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 84px;
+  padding: 8px 34px 10px;
+  background: #fff;
+  box-shadow: 7px 7px 0 var(--j);
+  color: #000;
+  font-size: 46px;
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.1s steps(3), box-shadow 0.1s steps(3);
+}
+
+.page .btn small {
+  margin-top: 5px;
+  font-size: 20px;
+  line-height: 1;
+  text-transform: none;
+}
+
+.page .btnPlay {
+  background: var(--j);
+  box-shadow: 7px 7px 0 #fff;
+  color: #fff;
+}
+
+.page .btn:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 3px 3px 0 var(--j);
+}
+
+.page .btnPlay:hover {
+  box-shadow: 3px 3px 0 #fff;
+}
+
+.page .btn:active {
+  transform: translate(7px, 7px);
+  box-shadow: none;
+}
+
+/* Tira de capturas */
+
+.shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: 10px;
+  padding: 14px clamp(16px, 3vw, 40px) 40px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--j) #111;
+  scroll-margin-top: 70px;
+}
+
+.shotLink {
+  display: block;
+  border: 2px solid var(--g-line);
+  scroll-snap-align: start;
+  transition: border-color 140ms ease;
+}
+
+.shotLink:hover {
+  border-color: var(--j);
+}
+
+.shotImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Lista de juegos */
+
+.library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 40px 34px;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: 20px clamp(16px, 3vw, 40px) 70px;
+}
+
+.card {
+  min-width: 0;
+}
+
+.cardTitle {
+  margin: 18px 0 0;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.cardTitle a {
+  transition: color 140ms ease;
+}
+
+.cardTitle a:hover {
+  color: var(--j);
+}
+
+.cardMeta {
+  margin: 4px 0 0;
+  color: var(--g-dim);
+}
+
+@media (max-width: 760px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 24px;
+    padding-bottom: 88px;
+  }
+
+  .heroInner .cover {
+    width: calc(100% - 8px);
+  }
+
+  .actions {
+    gap: 18px;
+  }
+
+  .actions .btn {
+    width: calc(100% - 7px);
+  }
+
+  .shots {
+    grid-auto-columns: 82%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+  }
+}

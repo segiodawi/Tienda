@@ -11,6 +11,33 @@ export type StoreProduct = {
 
 export const products: StoreProduct[] = [
   {
+    slug: 'dragon',
+    name: 'Dragón',
+    shirtColor: 'black',
+    price: 360,
+    frontImage: '/products/DRAGON-300x300.png',
+    backImage: '/products/atras1-300x300.png',
+    stickerImage: '/products/sticker-rodsquare-12.jpg',
+  },
+  {
+    slug: '01000011',
+    name: '01000011',
+    shirtColor: 'black',
+    price: 360,
+    frontImage: '/products/ciudad-300x300.png',
+    backImage: '/products/atras1-300x300.png',
+    stickerImage: '/products/sticker-rodsquare-06.jpg',
+  },
+  {
+    slug: 'drink',
+    name: 'Drink!',
+    shirtColor: 'white',
+    price: 360,
+    frontImage: '/products/drink-2-300x300.png',
+    backImage: '/products/atras1-blanco-300x300.png',
+    stickerImage: '/products/sticker-rodsquare-09.jpg',
+  },
+  {
     slug: 'yoshimitsu',
     name: 'Yoshimitsu',
     shirtColor: 'black',
@@ -117,6 +144,8 @@ export const products: StoreProduct[] = [
     backgroundVideo: 'https://rodsquare.online/wp-content/uploads/2026/05/Videos-Chidos-21.mp4',
   },
 ]
+
+export const featuredProductSlug = 'king'
 
 export const giftStickerImages = Array.from(
   { length: 12 },
