@@ -9,19 +9,26 @@ const POSTER = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-Ud
 type RodsquareHeroVideoProps = {
   className: string
   source?: string
+  vhsOnly?: boolean
 }
 
 // Mounts the video only on wider screens so phones never download the mp4.
-export function RodsquareHeroVideo({ className, source = DEFAULT_SOURCE }: RodsquareHeroVideoProps) {
+export function RodsquareHeroVideo({ className, source = DEFAULT_SOURCE, vhsOnly = false }: RodsquareHeroVideoProps) {
   const [canPlay, setCanPlay] = useState(false)
 
   useEffect(() => {
     const query = window.matchMedia(DESKTOP_QUERY)
-    const update = () => setCanPlay(query.matches)
+    const root = document.documentElement
+    const update = () => setCanPlay(query.matches && !(vhsOnly && root.dataset.theme === 'vice'))
+    const observer = new MutationObserver(update)
+    if (vhsOnly) observer.observe(root, { attributeFilter: ['data-theme'] })
     update()
     query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
+    return () => {
+      observer.disconnect()
+      query.removeEventListener('change', update)
+    }
+  }, [vhsOnly])
 
   if (!canPlay) return null
 

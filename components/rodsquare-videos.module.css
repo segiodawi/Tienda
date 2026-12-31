@@ -1,3 +1,7 @@
+:global(html[data-theme='vice']) .videos {
+  --yellow: #fff;
+}
+
 .videos {
   --yt: #ff2a2a;
   --yellow: #ffe500;

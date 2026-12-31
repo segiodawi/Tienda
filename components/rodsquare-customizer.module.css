@@ -952,7 +952,7 @@
   --studio-red: #ff2d95;
   --studio-cyan: #00e5ff;
   --studio-line: rgb(0 229 255 / 28%);
-  --rs-pixel: 'Bungee', sans-serif;
+  --rs-pixel: var(--vice-ui);
   background: transparent;
   color: #fff;
 }
@@ -966,7 +966,7 @@
 }
 
 :global(html[data-theme='vice']) .sectionNumber {
-  color: #ffe14d;
+  color: #fff;
 }
 
 :global(html[data-theme='vice']) .previewPanel {
@@ -1023,10 +1023,10 @@
 
 :global(html[data-theme='vice']) .quoteButton:hover {
   background: #2b0a4f;
-  color: #ffe14d !important;
+  color: #fff !important;
 }
 
 :global(html[data-theme='vice']) .page :focus-visible {
-  outline-color: #ffe14d;
-  box-shadow: 0 0 0 3px rgb(255 225 77 / 20%);
+  outline-color: #fff;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 20%);
 }

@@ -4,7 +4,6 @@ import { featuredProductSlug, giftStickerImages, products } from '@/lib/products
 import { RodsquareCursor } from './rodsquare-cursor'
 import { RodsquareNoiseCanvas } from './rodsquare-noise-canvas'
 import { RodsquareScrollEffects } from './rodsquare-scroll-effects'
-import { RodsquareViceScreenEffects } from './rodsquare-vice-screen-effects'
 import { RodsquareProductCard } from './rodsquare-product-card'
 import { RodsquareFeaturedProduct } from './rodsquare-featured-product'
 import { RodsquareScrambleText } from './rodsquare-scramble-text'
@@ -32,31 +31,89 @@ const tickerMessages = [
 ]
 
 type SiteHeaderProps = {
-  currentPage?: 'store' | 'customizer' | 'videos' | 'games'
+  currentPage?: 'store' | 'customizer' | 'videos' | 'games' | 'cart'
 }
 
-function JuegosJoystick() {
+function MenuIcon({ icon }: { icon: 'shirt' | 'sticker' | 'video' | 'games' }) {
   return (
     <svg
-      className={styles.juegosIcon}
+      className={styles.menuPixelIcon}
       viewBox="0 0 12 12"
       shapeRendering="crispEdges"
       aria-hidden="true"
       focusable="false"
     >
-      <g className={styles.juegosPalo}>
-        <path fill="#d63bff" d="M4 0h4v4H4z" />
-        <path fill="#f6c8ff" d="M5 1h1v1H5z" />
-        <path fill="#f2f2f0" d="M5 4h2v1H5z" />
-      </g>
-      <path fill="#f2f2f0" d="M5 5h2v2H5zM1 7h10v4H1zM0 9h12v3H0z" />
-      <path fill="#8d8d8b" d="M1 10h10v1H1z" />
-      <path fill="#d63bff" d="M8 8h2v1H8z" />
+      {icon === 'shirt' && (
+        <>
+          <path fill="#47e7ef" d="M2 1h2v1h4V1h2v1h1v1h1v3h-2V5H9v6H3V5H2v1H0V3h1V2h1z" />
+          <path fill="#391543" d="M3 10h6v1H3zM4 2h4v1H4z" />
+          <path className={styles.pixelAccent} fill="#ff74cd" d="M5 4h2v1h1v1H7v1H5V6H4V5h1z" />
+        </>
+      )}
+      {icon === 'sticker' && (
+        <>
+          <path fill="#ffb387" d="M2 0h8v1h1v1h1v6h-2v2H8v2H2v-1H1v-1H0V2h1V1h1z" />
+          <path fill="#ffffff" d="M8 8h4v1h-2v1H9v2H8z" />
+          <g className={styles.pixelAccent}>
+            <path fill="#391543" d="M3 3h1v2H3zM7 3h1v2H7z" />
+            <path fill="#391543" d="M2 6h2v1h3V6h2v1H8v1H3V7H2z" />
+          </g>
+        </>
+      )}
+      {icon === 'video' && (
+        <>
+          <path fill="#ff74cd" d="M1 1h10v1h1v8h-1v1H1v-1H0V2h1z" />
+          <path fill="#391543" d="M1 2h10v7H1z" />
+          <path fill="#47e7ef" d="M1 10h10v1H1z" />
+          <path className={styles.pixelAccent} fill="#ffffff" d="M4 3h1v1h2v1h2v1H7v1H5v1H4z" />
+        </>
+      )}
+      {icon === 'games' && (
+        <>
+          <g className={styles.juegosPalo}>
+            <path fill="#b56cff" d="M4 0h4v4H4z" />
+            <path fill="#ffffff" d="M5 1h1v1H5z" />
+            <path fill="#47e7ef" d="M5 4h2v1H5z" />
+          </g>
+          <path fill="#ffffff" d="M5 5h2v2H5zM1 7h10v4H1zM0 9h12v3H0z" />
+          <path fill="#b56cff" d="M1 10h10v1H1z" />
+          <path fill="#ff74cd" d="M8 8h2v1H8z" />
+        </>
+      )}
     </svg>
   )
 }
 
 export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
+  const leftLinks = (
+    <>
+      <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
+        Tienda
+      </a>
+      <a className={styles.pixelLink} href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
+        <MenuIcon icon="shirt" />
+        Personalizar
+      </a>
+      <a className={styles.pixelLink} href="/juegos" aria-current={currentPage === 'games' ? 'page' : undefined}>
+        <MenuIcon icon="games" />
+        Juegos
+      </a>
+    </>
+  )
+  const rightLinks = (
+    <>
+      <a className={styles.pixelLink} href="/#sticker-title">
+        <MenuIcon icon="sticker" />
+        Stickers
+      </a>
+      <a className={styles.pixelLink} href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
+        <MenuIcon icon="video" />
+        Videos chidos
+      </a>
+      <CartLink current={currentPage === 'cart'} />
+    </>
+  )
+
   return (
     <>
       <RodsquareScrollEffects />
@@ -65,20 +122,7 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
           className={`${styles.desktopNav} ${styles.desktopNavLeft}`}
           aria-label="Navegación principal, Tienda, Personalizar y Juegos"
         >
-          <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
-            Tienda
-          </a>
-          <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
-            Personalizar
-          </a>
-          <a
-            className={styles.navJuegos}
-            href="/juegos"
-            aria-current={currentPage === 'games' ? 'page' : undefined}
-          >
-            <JuegosJoystick />
-            Juegos
-          </a>
+          {leftLinks}
         </nav>
 
         <a className={styles.logo} href="/#inicio" aria-label="MEGACHIDO, volver al inicio">
@@ -89,11 +133,7 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
           className={`${styles.desktopNav} ${styles.desktopNavRight}`}
           aria-label="Navegación principal, Stickers, Videos chidos y Carrito"
         >
-          <a href="/#sticker-title">Stickers</a>
-          <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
-            Videos chidos
-          </a>
-          <CartLink />
+          {rightLinks}
         </nav>
 
         <details className={styles.mobileMenu}>
@@ -102,25 +142,8 @@ export function SiteHeader({ currentPage = 'store' }: SiteHeaderProps) {
             <span className={styles.srOnly}>Menú</span>
           </summary>
           <nav className={styles.mobileNavLinks} aria-label="Navegación principal">
-            <a href="/#tienda" aria-current={currentPage === 'store' ? 'page' : undefined}>
-              Tienda
-            </a>
-            <a href="/personalizar/" aria-current={currentPage === 'customizer' ? 'page' : undefined}>
-              Personalizar
-            </a>
-            <a
-              className={styles.navJuegos}
-              href="/juegos"
-              aria-current={currentPage === 'games' ? 'page' : undefined}
-            >
-              <JuegosJoystick />
-              Juegos
-            </a>
-            <a href="/#sticker-title">Stickers</a>
-            <a href="/videos" aria-current={currentPage === 'videos' ? 'page' : undefined}>
-              Videos chidos
-            </a>
-            <CartLink />
+            {leftLinks}
+            {rightLinks}
           </nav>
         </details>
       </header>
@@ -137,7 +160,7 @@ function Marquee({ items, tone }: { items: string[]; tone: 'ink' | 'red' }) {
             {items.map((item, index) => (
               <span className={styles.marqueeToken} key={`${copy}-${index}`}>
                 {item}
-                <span className={styles.marqueeMarker}>■</span>
+                <span className={styles.marqueeMarker} aria-hidden="true" />
               </span>
             ))}
           </div>
@@ -203,7 +226,6 @@ export function RodsquareProductEffects() {
         <span className={styles.crtTracking} />
       </div>
       <RodsquareCursor />
-      <RodsquareViceScreenEffects />
     </>
   )
 }
@@ -225,7 +247,7 @@ export function RodsquareStore() {
 
       <main id="contenido">
         <section className={styles.hero} id="inicio" aria-labelledby="hero-title">
-          <RodsquareHeroVideo className={styles.heroVideo} />
+          <RodsquareHeroVideo className={styles.heroVideo} vhsOnly />
           <div className={styles.heroTexture} aria-hidden="true" />
           <div className={styles.heroFloaters} aria-hidden="true">
             {products.slice(0, 8).map((product, index) => (
@@ -240,7 +262,10 @@ export function RodsquareStore() {
             ))}
           </div>
           <h1 className={styles.heroTitle} id="hero-title">
-            <RodsquareScrambleText text="POLERAS OVERSIZE" delay={1200} interval={7600} />
+            <span className={styles.vhsHeading}>
+              <RodsquareScrambleText text="POLERAS OVERSIZE" delay={1200} interval={7600} />
+            </span>
+            <span className={styles.viceHeading}>Poleras Oversize</span>
             <span className={styles.heroEdition}>20.1</span>
           </h1>
         </section>

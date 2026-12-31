@@ -91,3 +91,20 @@
   .footer { padding: 0 12px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .station { transition: none; } }
+
+:global(html[data-theme='vice']) .player,
+:global(html[data-theme='vice']) .youtubePlayer {
+  border-color: #00e5ff;
+  background: #150a31;
+  box-shadow: 3px 3px #ff459f;
+}
+
+:global(html[data-theme='vice']) .trigger > svg {
+  color: #65fff3;
+}
+
+@media (max-width: 600px) {
+  :global(html[data-theme='vice']) .trigger:only-child .playerText {
+    display: none;
+  }
+}

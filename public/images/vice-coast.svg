@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" preserveAspectRatio="none">
+  <defs>
+    <pattern id="windows" width="18" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#311153" d="M0 0h18v16H0z"/>
+      <path fill="#ff74bd" d="M3 3h4v2H3zm9 8h4v2h-4z"/>
+      <path fill="#46e5ff" d="M12 3h4v2h-4z"/>
+    </pattern>
+    <path id="leaf" d="M0 0Q48-53 103 12Q87 1 74-1l6 9-15-12 5 10-16-12 4 8-13-8 4 11-12-11 1 8-10-7-1 9-5-7-6 8-3-5Z"/>
+    <g id="palm" fill="#100828">
+      <path d="M-53 270Q4 141-3 0H3Q17 123-27 270Z"/>
+      <use href="#leaf" transform="rotate(-30)"/>
+      <use href="#leaf" transform="rotate(8)"/>
+      <use href="#leaf" transform="rotate(42) scale(.85)"/>
+      <use href="#leaf" transform="rotate(74) scale(.67)"/>
+      <use href="#leaf" transform="scale(-1 1) rotate(-51) scale(.72)"/>
+      <use href="#leaf" transform="scale(-1 1) rotate(-15)"/>
+      <use href="#leaf" transform="scale(-1 1) rotate(26)"/>
+      <use href="#leaf" transform="scale(-1 1) rotate(57) scale(.77)"/>
+    </g>
+  </defs>
+  <path fill="#892369" d="M0 285V130h188v58h24v-40h29v61h33v-21h26v39h56v-47h19v31h18v28h40v-24h28v24h26v17h39v-22h22v27h52v24Z"/>
+  <path fill="url(#windows)" d="M0 286V172h95v41h22V112h8V94h32v18h10v105h18v-51h40v85h32v-48h20v-72l34 22v94h12v-39h42v24h47v-36h23v67h38v-24h23v27h104v20Z"/>
+  <path stroke="#ff76ca" stroke-width="3" fill="none" d="M119 195v-81h45M278 217v-84l31 20M324 224v-16h40"/>
+  <path stroke="#61faff" stroke-width="2" fill="none" d="M141 94V70m22 49v76m145-39v69m105 28v-56h20"/>
+  <path fill="#170938" d="M0 320V209h90v41h60v-24h54v50h30v-19h61v-31h44v46h38v-25h41v33h94v-9h30v13h58v36Z"/>
+  <use href="#palm" transform="translate(194 143) rotate(10) scale(.71)"/>
+  <use href="#palm" transform="translate(90 81) rotate(7) scale(1.19)"/>
+</svg>

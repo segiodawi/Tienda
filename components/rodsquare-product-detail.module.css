@@ -245,7 +245,7 @@
 }
 
 :global(html[data-theme='vice']) .page {
-  --vt: 'Bungee', sans-serif;
+  --vt: var(--vice-ui);
   background: transparent;
   color: #fff;
 }
@@ -267,13 +267,14 @@
   font-family: 'Bungee', sans-serif;
   font-style: italic;
   animation: none;
-  text-shadow: 3px 3px 0 #ff2d95, 6px 6px 0 #00e5ff, 0 0 22px rgb(255 45 149 / 58%);
+  text-shadow: 0 2px #b52375;
 }
 
 :global(html[data-theme='vice']) .price {
-  color: #ffe14d;
+  color: #fff;
   animation: none;
-  text-shadow: 0 0 12px rgb(255 122 26 / 60%);
+  text-shadow: none;
+  font-weight: 800;
 }
 
 :global(html[data-theme='vice']) .tag {
@@ -342,7 +343,7 @@
 :global(html[data-theme='vice']) .cta:hover:not(:disabled) {
   animation: none;
   background: #2b0a4f;
-  color: #ffe14d;
+  color: #fff;
 }
 
 :global(html[data-theme='vice']) .win {
@@ -361,7 +362,7 @@
 }
 
 :global(html[data-theme='vice']) .winBody b {
-  color: #ffe14d;
+  color: #fff;
 }
 
 :global(html[data-theme='vice']) .dispBox {

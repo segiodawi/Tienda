@@ -186,3 +186,31 @@
     scroll-behavior: auto;
   }
 }
+
+html[data-theme='vice'] body {
+  background: radial-gradient(ellipse at 50% 0%, #411455, transparent 75%), #100824;
+  background-attachment: fixed;
+  color: #fff;
+}
+
+html.rs-theme-fade body,
+html.rs-theme-fade body * {
+  transition:
+    background-color 350ms ease,
+    background-image 350ms ease,
+    color 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease,
+    text-shadow 350ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.rs-theme-fade body,
+  html.rs-theme-fade body * {
+    transition: none !important;
+  }
+}
+
+html[data-theme='vice'] {
+  --vice-ui: 'Segoe UI', system-ui, sans-serif;
+}

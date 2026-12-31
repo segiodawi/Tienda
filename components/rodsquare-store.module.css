@@ -136,17 +136,10 @@
 .mobileNavLinks a {
   color: var(--rs-white);
   font-family: var(--rs-pixel);
-  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+  font-size: clamp(1rem, 1.8vw, 1.7rem);
   line-height: 1;
   text-transform: uppercase;
   transition: color 160ms ease;
-}
-
-.desktopNav a:hover,
-.mobileNavLinks a:hover,
-.desktopNav a[aria-current='page'],
-.mobileNavLinks a[aria-current='page'] {
-  color: var(--rs-red);
 }
 
 .cartLink {
@@ -373,9 +366,16 @@
 }
 
 .marqueeMarker {
-  color: var(--rs-red);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.58em;
+  display: inline-block;
+  flex: none;
+  width: clamp(12px, 0.68em, 18px);
+  aspect-ratio: 1;
+  background: currentColor;
+}
+
+.marqueeRed .marqueeMarker,
+:global(html[data-theme='vice']) .marqueeMarker {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0Q14 10 24 12Q14 14 12 24Q10 14 0 12Q10 10 12 0'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .marqueeRed .marqueeMarker {
@@ -1890,8 +1890,6 @@
   }
 }
 
-.desktopNav a:hover,
-.mobileNavLinks a:hover,
 .footerContact:hover {
   text-shadow: 0 0 8px rgba(240, 13, 46, 0.74), 0 0 18px rgba(0, 228, 232, 0.28);
 }
@@ -2746,7 +2744,13 @@
   background: #000; color: #fff;
 }
 .marqueeInk .marqueeTrack { animation-duration: 40s; }
-.marqueeInk .marqueeMarker { color: #ff2a2a; }
+.marqueeInk .marqueeMarker {
+  color: #ff2a2a;
+}
+
+:global(html:not([data-theme='vice'])) .marqueeInk .marqueeMarker {
+  width: 8px;
+}
 .marqueeRed {
   min-height: 0; padding: 8px 0; margin: -2px -10px 0; width: calc(100% + 20px);
   background: #ff1f3d; color: #000;
@@ -3001,7 +3005,7 @@
   }
 
   .desktopNav a {
-    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-size: clamp(0.88rem, 1.85vw, 1.18rem);
   }
 
   .logo img {
@@ -3010,6 +3014,7 @@
 }
 
 :global(html[data-theme='vice']) .storefront {
+  --rs-pixel: var(--vice-ui);
   --rs-black: #12002b;
   --rs-panel: #1b0734;
   --rs-white: #fff;
@@ -3040,37 +3045,23 @@
   letter-spacing: 0.015em;
 }
 
-:global(html[data-theme='vice']) .desktopNav a:hover,
-:global(html[data-theme='vice']) .mobileNavLinks a:hover,
-:global(html[data-theme='vice']) .desktopNav a[aria-current='page'],
-:global(html[data-theme='vice']) .mobileNavLinks a[aria-current='page'] {
-  color: #00e5ff;
-  text-shadow: 0 0 9px rgb(0 229 255 / 75%);
-}
-
 :global(html[data-theme='vice']) .desktopNav a,
 :global(html[data-theme='vice']) .mobileNavLinks a {
   color: #ff2d95;
-  text-shadow: 0 0 6px #ff2d95, 0 0 18px rgb(255 45 149 / 80%);
+  text-shadow: 0 0 12px #ff2d9566;
   filter: none;
-}
-
-:global(html[data-theme='vice']) .desktopNav a[href='/#tienda'][aria-current='page']:not(:hover),
-:global(html[data-theme='vice']) .mobileNavLinks a[href='/#tienda'][aria-current='page']:not(:hover) {
-  color: #ff2d95;
-  text-shadow: 0 0 6px #ff2d95, 0 0 18px rgb(255 45 149 / 80%);
 }
 
 :global(html[data-theme='vice']) .desktopNav a[href='/personalizar/'],
 :global(html[data-theme='vice']) .mobileNavLinks a[href='/personalizar/'] {
   color: #00e5ff;
-  text-shadow: 0 0 6px #00e5ff, 0 0 20px #00e5ff;
+  text-shadow: 0 0 12px #00e5ff66;
 }
 
 :global(html[data-theme='vice']) .desktopNav a[href='/#sticker-title'],
 :global(html[data-theme='vice']) .mobileNavLinks a[href='/#sticker-title'] {
-  color: #ffe14d;
-  text-shadow: 0 0 6px #ff7a1a, 0 0 20px #ff7a1a;
+  color: #fff;
+  text-shadow: 0 0 12px #ff2d9580;
 }
 
 :global(html[data-theme='vice']) .logo img.logoImage {
@@ -3080,38 +3071,97 @@
   filter: drop-shadow(0 0 3px #ff2d95) drop-shadow(0 0 12px #ff2d95) drop-shadow(0 0 26px #00e5ff) brightness(1.25);
 }
 
+.viceHeading,
+:global(html[data-theme='vice']) .vhsHeading,
+:global(html[data-theme='vice']) .heroFloaters,
+:global(html[data-theme='vice']) .heroVideo,
+:global(html[data-theme='vice']) .catalogFloaters {
+  display: none;
+}
+
 :global(html[data-theme='vice']) .hero {
-  background: linear-gradient(180deg, #12002b 0%, #2b0a4f 36%, #7b1fa2 70%, #ff2d95 100%);
+  height: clamp(220px, 24vw, 370px);
+  padding: 0 12px;
+  background:
+    repeating-linear-gradient(transparent 0 3px, #18052a10 3px 4px),
+    radial-gradient(ellipse at 50% 90%, #ffb6d9 0, transparent 54%),
+    linear-gradient(#210946, #862482 39%, #ff478f 68%, #ff8752);
 }
 
-:global(html[data-theme='vice']) .heroVideo {
-  opacity: 0.42;
-  filter: saturate(0.88) contrast(1.12) brightness(0.64);
+:global(html[data-theme='vice']) .heroTexture {
+  inset: 9% auto auto 50%;
+  z-index: -3;
+  height: 96%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  opacity: 1;
+  background: linear-gradient(#fff, #ffb6d9 42%, #ff326c 82%);
+  box-shadow: 0 0 60px #ffac5299;
+  mask-image: linear-gradient(black 35%, transparent 35%),
+    repeating-linear-gradient(black 0 5%, transparent 5% 7%);
 }
 
-:global(html[data-theme='vice']) .hero::before {
-  background: linear-gradient(180deg, rgb(18 0 43 / 12%), rgb(18 0 43 / 42%));
+:global(html[data-theme='vice']) .hero::before,
+:global(html[data-theme='vice']) .hero::after {
+  background: url('/images/vice-coast.svg') left bottom / 51% 100% no-repeat;
 }
 
 :global(html[data-theme='vice']) .hero::after {
-  background: radial-gradient(ellipse at center, transparent 42%, rgb(18 0 43 / 32%) 100%);
+  transform: scaleX(-1);
+  background-size: 51% 89%;
 }
 
-:global(html[data-theme='vice']) .heroTitle,
-:global(html[data-theme='vice']) .spotlightTitle,
-:global(html[data-theme='vice']) .productName {
-  font-family: 'Bungee', sans-serif;
-  font-style: italic;
+:global(html[data-theme='vice']) .heroTitle {
+  display: grid;
+  justify-items: center;
+  gap: 0.26em;
+  margin-top: 0.6em;
+  font: italic 400 clamp(34px, 5.35vw, 96px)/1.06 'Bungee', Impact, 'Arial Black', sans-serif;
+  letter-spacing: 0.025em;
+  word-spacing: 0.15em;
+  filter: none;
   animation: none;
-  text-shadow: 3px 3px 0 #ff2d95, 6px 6px 0 #00e5ff, 0 0 22px rgb(255 45 149 / 60%);
+  text-shadow: 0 0.06em #33124f, 0 0.1em #f72585, 0 0.14em #230c43;
+}
+
+:global(html[data-theme='vice']) .viceHeading {
+  display: block;
+  -webkit-text-stroke: 0.055em #2a0c45;
+  paint-order: stroke fill;
 }
 
 :global(html[data-theme='vice']) .heroEdition {
-  color: #ffe14d;
-  text-shadow: 0 0 14px rgb(255 225 77 / 75%);
+  margin: 0;
+  padding: 0.16em 0.5em;
+  transform: rotate(-6deg);
+  background: #230c43;
+  color: #78fff4;
+  font-size: 0.48em;
+  text-shadow: 0 0 12px #00e5ff88;
+  box-shadow: 3px 3px #ff399c;
+}
+
+@media (max-width: 640px) {
+  :global(html[data-theme='vice']) .viceHeading {
+    max-width: 7.5em;
+    font-size: min(10vw, 52px);
+  }
+
+  :global(html[data-theme='vice']) .hero::before,
+  :global(html[data-theme='vice']) .hero::after {
+    background-size: 68% 69%;
+    background-position-x: -9vw;
+  }
+}
+
+:global(html[data-theme='vice']) .spotlightTitle {
+  font-family: Bungee, Impact, sans-serif;
+  text-shadow: 0 2px #b52375;
 }
 
 :global(html[data-theme='vice']) .marqueeInk {
+  margin-top: 0;
   border-color: rgb(0 229 255 / 45%);
   background: #12002b;
   color: #00e5ff;
@@ -3120,15 +3170,19 @@
 }
 
 :global(html[data-theme='vice']) .marqueeRed {
-  border-color: #ffe14d;
-  background: linear-gradient(90deg, #ff2d95, #ff7a1a);
-  color: #fff;
+  border-color: #fff;
+  background: linear-gradient(105deg, #ff69b2, #ffb374);
+  color: #19082f;
   font-family: 'Bungee', sans-serif;
   box-shadow: 0 6px 30px rgb(255 45 149 / 45%);
 }
 
-:global(html[data-theme='vice']) .marqueeRed .marqueeMarker {
-  color: #ffe14d;
+:global(html[data-theme='vice']) .stickerSectionHeader h2 {
+  animation: none;
+}
+
+:global(html[data-theme='vice']) .marqueeMarker {
+  color: #fff;
 }
 
 :global(html[data-theme='vice']) .catalog {
@@ -3150,19 +3204,6 @@
   padding-top: 6px;
 }
 
-:global(html[data-theme='vice']) .productName {
-  margin-top: 0;
-}
-
-:global(html[data-theme='vice']) .productPrice {
-  font-size: 13px;
-  opacity: 0.7;
-}
-
-:global(html[data-theme='vice']) .transferAmount {
-  font-size: clamp(22px, 2vw, 30px);
-}
-
 :global(html[data-theme='vice']) .productVisual::before,
 :global(html[data-theme='vice']) .productDetails::before {
   display: none;
@@ -3181,22 +3222,9 @@
   filter: drop-shadow(0 0 5px rgb(255 45 149 / 36%)) drop-shadow(0 12px 22px rgb(0 0 0 / 80%));
 }
 
-:global(html[data-theme='vice']) .productName {
-  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
-  text-shadow: 0 0 12px rgb(255 45 149 / 55%);
-}
-
 :global(html[data-theme='vice']) .productType {
   color: #00e5ff;
   text-shadow: none;
-}
-
-:global(html[data-theme='vice']) .productPrice,
-:global(html[data-theme='vice']) .transferPrice,
-:global(html[data-theme='vice']) .transferAmount {
-  color: #ffe14d;
-  animation: none;
-  text-shadow: 0 0 9px rgb(255 122 26 / 65%);
 }
 
 :global(html[data-theme='vice']) .productAction,
@@ -3205,8 +3233,8 @@
   animation: none;
   border: 2px solid #00e5ff;
   border-radius: 2px;
-  background: linear-gradient(90deg, #ff2d95, #ff7a1a);
-  color: #fff;
+  background: linear-gradient(105deg, #ff69b2, #ffb374);
+  color: #19082f;
   font-family: 'Bungee', sans-serif;
   font-size: 0.82rem;
   box-shadow: 0 0 14px rgb(255 45 149 / 48%);
@@ -3216,9 +3244,9 @@
 :global(html[data-theme='vice']) .productAction:hover,
 :global(html[data-theme='vice']) .spotlightAction:hover,
 :global(html[data-theme='vice']) .stickerNoteAction:hover {
-  border-color: #ffe14d;
+  border-color: #fff;
   background: #2b0a4f;
-  color: #ffe14d;
+  color: #fff;
   box-shadow: 0 0 18px rgb(0 229 255 / 45%);
 }
 
@@ -3235,40 +3263,52 @@
   color: #00e5ff;
 }
 
-:global(html[data-theme='vice']) .crtOverlay {
+/* Líneas de barrido y bordes de color sin distorsionar el texto. */
+:global(html[data-theme='vice']) .crtOverlay::before {
+  animation: none;
+  opacity: 1;
+  background: repeating-linear-gradient(
+    #14032a24 0 1px, transparent 1px 3px, #ffd6ff0a 3px 4px
+  );
+}
+
+:global(html[data-theme='vice']) .crtOverlay::after {
+  animation: none;
+  opacity: 1;
+  background: radial-gradient(ellipse, transparent 58%, #10032255);
+  box-shadow: inset 0 0 36px #10032240;
+}
+
+:global(html[data-theme='vice']) .crtAberration {
+  background: linear-gradient(90deg, #ff278b59, transparent 9% 91%, #18eeff50);
+}
+
+:global(html[data-theme='vice']) .crtNoise {
+  opacity: 0.12;
+}
+
+:global(html[data-theme='vice']) .crtTracking {
+  height: 10vh;
+  background: linear-gradient(transparent, #51edff15 45%, #ffffff30 50%, #ff389c1a 52%, transparent);
+  box-shadow: none;
+  opacity: 0.65;
+  animation-duration: 13s;
+}
+
+:global(html.rs-lite[data-theme='vice']) .crtTracking {
   display: none;
 }
 
-:global(html[data-theme='vice']) h1,
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-theme='vice']) .crtTracking {
+    display: none;
+  }
+}
+
 :global(html[data-theme='vice']) .marqueeToken {
-  filter: drop-shadow(-1px 0 0 rgb(255 45 149 / 55%)) drop-shadow(1px 0 0 rgb(0 229 255 / 55%));
-}
-
-:global(html[data-theme='vice']) .productName {
-  font-size: clamp(15px, 1.3vw, 22px);
-  font-style: normal;
-  letter-spacing: 1px;
-  line-height: 1.3;
-  text-shadow: 0 0 12px rgb(255 45 149 / 90%);
-  animation: rsViceFlick 7s infinite;
-}
-
-:global(html[data-theme='vice']) .transferPrice,
-:global(html[data-theme='vice']) .transferAmount {
-  display: inline-block;
-  border: 1px solid #00e5ff;
-  background: #12002b;
-  color: #ffe14d;
-  box-shadow: 0 0 10px rgb(0 229 255 / 50%);
+  font: 800 clamp(13px, 1.1vw, 17px)/1.4 var(--vice-ui);
+  letter-spacing: 0.09em;
   text-shadow: none;
-}
-
-:global(html[data-theme='vice']) .transferPrice {
-  padding: 5px 9px 4px;
-}
-
-:global(html[data-theme='vice']) .transferAmount {
-  padding: 4px 8px;
 }
 
 :global(html[data-theme='vice']) .productAction {
@@ -3303,7 +3343,6 @@
     inset 0 0 24px rgb(255 45 149 / 20%);
 }
 
-:global(html[data-theme='vice']) .heroTitle,
 :global(html[data-theme='vice']) .spotlightTitle,
 :global(html[data-theme='vice']) .moreProductsTitle,
 :global(html[data-theme='vice']) .giftStickerSection h2,
@@ -3311,7 +3350,6 @@
   position: relative;
 }
 
-:global(html[data-theme='vice']) .heroTitle::after,
 :global(html[data-theme='vice']) .spotlightTitle::after,
 :global(html[data-theme='vice']) .moreProductsTitle::after,
 :global(html[data-theme='vice']) .giftStickerSection h2::after,
@@ -3341,11 +3379,7 @@
   display: none !important;
 }
 
-@keyframes rsViceFlick {
-  0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
-  20%, 63% { opacity: 0.35; }
-  21% { opacity: 0.8; }
-}
+
 
 @keyframes rsViceShine {
   0%, 60% { left: -40%; }
@@ -3353,8 +3387,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :global(html[data-theme='vice']) .productName,
-  :global(html[data-theme='vice']) .heroTitle::after,
   :global(html[data-theme='vice']) .spotlightTitle::after,
   :global(html[data-theme='vice']) .moreProductsTitle::after,
   :global(html[data-theme='vice']) .giftStickerSection h2::after,
@@ -3363,20 +3395,11 @@
   }
 }
 
-:global(html[data-theme='vice']) .heroTitle {
-  width: fit-content;
-  margin-inline: auto;
-  padding-right: 0.4em;
-}
 
 :global(html[data-theme='vice']) .desktopNav a {
-  padding-inline: 0;
   font-size: clamp(11px, 1.25vw, 20px);
 }
 
-:global(html[data-theme='vice']) .heroFloaters {
-  opacity: 0.35;
-}
 
 :global(html[data-theme='vice']) .productGrid {
   column-gap: clamp(20px, 2.2vw, 34px);
@@ -3389,11 +3412,6 @@
 :global(html[data-theme='vice']) .productCard {
   background: rgb(18 0 43 / 90%);
   backdrop-filter: none;
-}
-
-:global(html[data-theme='vice']) .productName {
-  margin: 14px 0 8px;
-  font-size: clamp(17px, 1.5vw, 24px);
 }
 
 :global(html[data-theme='vice']) .productCardFeatured {
@@ -3410,46 +3428,15 @@
   border-color: #ff2d95;
 }
 
-:global(html[data-theme='vice']) .featuredBadge,
-:global(html[data-theme='vice']) .featuredTransfer {
+:global(html[data-theme='vice']) .featuredBadge {
   color: #ff2d95;
   text-shadow: 0 0 12px rgb(255 45 149 / 70%), 2px 2px 0 #12002b;
-}
-
-:global(html[data-theme='vice']) .featuredPrice {
-  color: #eafcff;
-  text-shadow: 0 0 10px rgb(0 229 255 / 65%);
 }
 
 :global(html[data-theme='vice']) .productCardFeatured .featuredAction {
   min-height: 46px;
   padding: 12px 18px;
   font-size: clamp(0.95rem, 1.2vw, 1.15rem);
-}
-
-:global(html[data-theme='vice']) .priceStack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-:global(html[data-theme='vice']) .productPrice {
-  margin: 0;
-  font-size: 13px;
-  opacity: 0.5;
-  text-decoration: line-through;
-}
-
-:global(html[data-theme='vice']) .transferAmount {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--v-yellow, #ffe14d);
-  font-size: clamp(20px, 1.8vw, 28px);
-  text-shadow: 0 0 10px var(--v-orange, #ff7a1a);
 }
 
 :global(html[data-theme='vice']) .productAction {
@@ -3459,43 +3446,173 @@
   font-size: clamp(12px, 1vw, 15px);
 }
 
-/* Botón JUEGOS: joystick pixel y subrayado de guiones animados. */
-.desktopNav a.navJuegos,
-.mobileNavLinks a.navJuegos {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding-bottom: 0.2em;
-  color: var(--rs-white);
+:global(html[data-theme='vice']) .scrambleText::before,
+:global(html[data-theme='vice']) .scrambleText::after {
+  content: none;
 }
 
-.desktopNav a.navJuegos:hover,
-.desktopNav a.navJuegos:focus-visible,
-.desktopNav a.navJuegos[aria-current='page'],
-.mobileNavLinks a.navJuegos:hover,
-.mobileNavLinks a.navJuegos:focus-visible,
-.mobileNavLinks a.navJuegos[aria-current='page'] {
-  color: var(--rs-white);
+:global(html[data-theme='vice']) .productName,
+:global(html[data-theme='vice']) .featuredName {
+  margin: 12px 0 6px;
+  font: 900 clamp(17px, 1.45vw, 23px)/1.18 var(--vice-ui);
+  letter-spacing: 0.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-shadow: none;
+  animation: none;
+}
+
+:global(html[data-theme='vice']) .featuredName {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 32px);
+}
+
+:global(html[data-theme='vice']) .productGlitchText.neon {
+  font: inherit;
+  color: #fff;
+  animation: none;
   text-shadow: none;
 }
 
-.juegosIcon {
+:global(html[data-theme='vice']) .priceStack {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+:global(html[data-theme='vice']) .productPrice,
+:global(html[data-theme='vice']) .featuredPrice {
+  margin: 0;
+  font: 600 15px/1.3 var(--vice-ui);
+  color: #d9c9e7;
+  text-shadow: none;
+  text-decoration: line-through;
+  animation: none;
+}
+
+:global(html[data-theme='vice']) .transferPrice,
+:global(html[data-theme='vice']) .featuredTransfer {
+  margin-top: 4px;
+  color: #73f9ef;
+  font: 750 clamp(12px, 0.93vw, 14px)/1.35 var(--vice-ui);
+  letter-spacing: 0.015em;
+  text-transform: none;
+  text-shadow: none;
+  text-wrap: balance;
+}
+
+:global(html[data-theme='vice']) .transferPrice {
+  padding: 4px 9px;
+  background: #123044;
+  border: 1px solid #286273;
+  border-radius: 5px;
+}
+
+:global(html[data-theme='vice']) .featuredTransfer,
+:global(html[data-theme='vice']) .featuredTitleRow {
+  flex-wrap: wrap;
+}
+
+:global(html[data-theme='vice']) .transferAmount,
+:global(html[data-theme='vice']) .featuredTransferAmount {
+  margin: 0;
+  color: #fff;
+  font: 800 clamp(21px, 1.65vw, 28px)/1.2 var(--vice-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-shadow: none;
+}
+
+:global(html[data-theme='vice']) .productAction,
+:global(html[data-theme='vice']) .productCardFeatured .featuredAction {
+  padding: 11px 6px;
+  font: 800 clamp(12px, 0.96vw, 15px)/1.3 var(--vice-ui);
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+
+:global(html[data-theme='vice']) .productSticker b,
+:global(html[data-theme='vice']) .featuredBadge {
+  font: 800 13px/1.3 var(--vice-ui);
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+
+/* El margen compensa el espacio del resaltado sin mover los enlaces. */
+.desktopNav a {
+  --nav-inset: clamp(4px, 0.65vw, 11px);
+  margin-inline: calc(-1 * var(--nav-inset));
+  padding: 7px var(--nav-inset);
+  white-space: nowrap;
+}
+
+.mobileNavLinks a {
+  padding-inline: 10px;
+}
+
+.header nav a[aria-current='page'],
+.storefront:has(:global(#sticker-title):target) .header nav a[href='/#sticker-title'] {
+  box-shadow: inset 0 -2px #ff2045;
+}
+
+.storefront:has(:global(#sticker-title):target) .header nav a[href='/#tienda'] {
+  box-shadow: none;
+}
+
+.header :is(.desktopNav, .mobileNavLinks) a[href]:is(:hover, :focus-visible, :active) {
+  background: var(--menu-highlight, #fff);
+  color: var(--menu-ink, #050505);
+  text-shadow: none;
+  filter: none;
+  transition: none;
+}
+
+.storefront:has(:global(#sticker-title):target) .header a[href='/#sticker-title']::after,
+.header nav a[aria-current='page'].pixelLink::after {
+  display: none;
+}
+
+/* Enlaces con iconos de píxeles y guiones animados. */
+.desktopNav a.pixelLink,
+.mobileNavLinks a.pixelLink {
+  --menu-highlight: #ff2646;
+  --menu-ink: #fff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.menuPixelIcon {
   flex: none;
   width: 1.15em;
   height: 1.15em;
+}
+
+.pixelLink:is(:hover, :focus-visible) .menuPixelIcon {
+  filter: drop-shadow(1px 1px #291037);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixelLink:is(:hover, :focus-visible) .pixelAccent {
+    animation: pixelBounce 0.6s steps(2) infinite alternate;
+  }
+}
+
+@keyframes pixelBounce {
+  to { transform: translateY(-1px); }
 }
 
 .juegosPalo {
   animation: rsPalo 2.4s steps(1) infinite;
 }
 
-.navJuegos:hover .juegosPalo,
-.navJuegos:focus-visible .juegosPalo {
+.pixelLink:hover .juegosPalo,
+.pixelLink:focus-visible .juegosPalo {
   animation-duration: 0.5s;
 }
 
-.navJuegos::after {
+.pixelLink::after {
   content: '';
   position: absolute;
   right: 0;
@@ -3506,10 +3623,17 @@
   animation: rsHormigas 0.7s steps(5) infinite;
 }
 
-.navJuegos:hover::after,
-.navJuegos:focus-visible::after,
-.navJuegos[aria-current='page']::after {
-  background-image: linear-gradient(90deg, #d63bff 60%, transparent 0);
+.pixelLink:is(:hover, :focus-visible, :active)::after {
+  display: none;
+}
+
+.pixelLink:is(:hover, :focus-visible, :active)::before {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 4px;
+  background: #fff;
+  pointer-events: none;
 }
 
 @keyframes rsHormigas {
@@ -3536,7 +3660,7 @@
 }
 
 @media (max-width: 760px) {
-  .mobileNavLinks a.navJuegos {
+  .mobileNavLinks a.pixelLink {
     align-self: flex-start;
     padding-bottom: 0.2em;
   }
@@ -3544,7 +3668,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .juegosPalo,
-  .navJuegos::after {
+  .pixelLink::after {
     animation: none;
   }
 }

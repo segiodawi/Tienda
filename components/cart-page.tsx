@@ -36,7 +36,7 @@ export function CartPage() {
 
   return (
     <div className={`${storeStyles.storefront} ${styles.page}`}>
-      <SiteHeader />
+      <SiteHeader currentPage="cart" />
       <main className={styles.shell}>
         <a className={styles.back} href="/#tienda"><ArrowLeft size={16} aria-hidden="true" /> Seguir mirando</a>
         <div className={styles.headingRow}>

@@ -400,7 +400,7 @@ export function RodsquareProductDetail({ product }: RodsquareProductDetailProps)
                   <div className={styles.marqueeGroup} key={copy}>
                     {items.map((item, index) => (
                       <span className={styles.marqueeToken} key={`${copy}-${index}`}>
-                        {item}<span className={styles.marqueeMarker}>■</span>
+                        {item}<span className={styles.marqueeMarker} aria-hidden="true" />
                       </span>
                     ))}
                   </div>

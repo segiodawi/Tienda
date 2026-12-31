@@ -63,16 +63,19 @@ export function RodsquareScrambleText({
     const schedule = () => {
       clearTimers()
       setDisplayText(text)
-      if (motionPreference.matches) return
+      if (motionPreference.matches || document.documentElement.dataset.theme === 'vice') return
 
       firstRun = window.setTimeout(scramble, delay)
       repeatRun = window.setInterval(scramble, interval)
     }
 
+    const observer = new MutationObserver(schedule)
+    observer.observe(document.documentElement, { attributeFilter: ['data-theme'] })
     schedule()
     motionPreference.addEventListener('change', schedule)
 
     return () => {
+      observer.disconnect()
       motionPreference.removeEventListener('change', schedule)
       clearTimers()
     }
